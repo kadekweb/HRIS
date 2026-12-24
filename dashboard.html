@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dasbor Perusahaan — KerjaIndo HRIS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="./tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+  <link rel="stylesheet" href="./styles/theme.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div id="app-shell" class="min-h-screen flex bg-light-surface">
+    <!-- Slim Collapsible Sidebar -->
+    <aside id="sidebar" class="w-[256px] shrink-0 min-h-screen bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between transition-all duration-surface-enter">
+      <div>
+        <div class="h-[60px] px-gutter-md border-b border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+          <a href="./dashboard.html" class="flex items-center gap-gutter-sm min-w-0">
+            <img src="./uploads/image-bf527b.png" alt="Logo KerjaIndo" class="h-6 w-auto object-contain sidebar-label">
+          </a>
+          <button id="sidebar-toggle" type="button" aria-label="Perkecil atau perluas sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <i data-lucide="panel-left-close" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <nav aria-label="Navigasi utama" class="p-gutter-sm flex flex-col gap-gutter-md overflow-y-auto">
+          <!-- 1. Utama -->
+          <div class="flex flex-col gap-0.5">
+            <span class="px-gutter-sm py-1 font-label text-label-sm text-light-on-surface-variant sidebar-label">Utama</span>
+            <a href="./dashboard.html" aria-current="page" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded bg-light-surface-container text-light-primary font-label text-label-md">
+              <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span class="sidebar-label">Dasbor</span>
+            </a>
+          </div>
+
+          <!-- 2. Organisasi & Pekerja -->
+          <div class="flex flex-col gap-0.5">
+            <span class="px-gutter-sm py-1 font-label text-label-sm text-light-on-surface-variant sidebar-label">Organisasi &amp; Pekerja</span>
+            <a href="#/organization" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-sm">
+              <i data-lucide="building-2" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span class="sidebar-label">Organisasi</span>
+            </a>
+            <a href="./workers.html" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-sm">
+              <i data-lucide="users" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span class="sidebar-label">Daftar Pekerja</span>
+            </a>
+            <a href="#/workers?tab=archive" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-sm">
+              <i data-lucide="archive" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span class="sidebar-label">Arsip</span>
+            </a>
+            <a href="#/imports/portal" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-sm">
+              <i data-lucide="cloud-download" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span class="sidebar-label">Impor Portal</span>
+            </a>
+            <a href="#/contracts" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-sm">
+              <i data-lucide="file-text" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span class="sidebar-label">Kontrak PKWT</span>
+            </a>
+          </div>
+
+          <!-- 3. Konfigurasi Absensi -->
+          <div class="flex flex-col gap-0.5">
+            <span class="px-gutter-sm py-1 font-label text-label-sm text-light-on-surface-variant sidebar-label">Konfigurasi Absensi</span>
+            <a href="#/attendance?tab=patterns" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-sm">
+              <i data-lucide="calendar-range" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span class="sidebar-label">Pola kerja tetap</span>
+            </a>
+            <a href="#/attendance?tab=shifts" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-sm">
+              <i data-lucide="clock" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span class="sidebar-label">Shift</span>
+            </a>
+            <a href="#/attendance?tab=rotations" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-sm">
+              <i data-lucide="repeat" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span class="sidebar-label">Pola shift berulang</span>
+            </a>
+            <a href="./attendance-locations.html" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-sm">
+              <i data-lucide="map-pin" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span class="sidebar-label">Lokasi &amp; geofence</span>
+            </a>
+            <a href="#/attendance?tab=policies" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-sm">
+              <i data-lucide="shield-check" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span class="sidebar-label">Kebijakan</span>
+            </a>
+            <a href="#/attendance?tab=formats" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-sm">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span class="sidebar-label">Format &amp; pemetaan</span>
+            </a>
+          </div>
+
+          <!-- 4. Operasional Absensi -->
+          <div class="flex flex-col gap-0.5">
+            <span class="px-gutter-sm py-1 font-label text-label-sm text-light-on-surface-variant sidebar-label">Operasional Absensi</span>
+            <a href="#/attendance?tab=import" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-sm">
+              <i data-lucide="upload" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span class="sidebar-label">Impor</span>
+            </a>
+            <a href="./attendance-days.html" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-sm">
+              <i data-lucide="check-square" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span class="sidebar-label">Status kehadiran</span>
+            </a>
+            <a href="#/attendance?tab=roster" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-sm">
+              <i data-lucide="calendar-days" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span class="sidebar-label">Jadwal kerja</span>
+            </a>
+          </div>
+
+          <!-- 5. Tinjauan Absensi -->
+          <div class="flex flex-col gap-0.5">
+            <span class="px-gutter-sm py-1 font-label text-label-sm text-light-on-surface-variant sidebar-label">Tinjauan Absensi</span>
+            <a href="#/attendance?tab=requests" class="flex items-center justify-between gap-2 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-sm">
+              <span class="flex items-center gap-2.5 min-w-0">
+                <i data-lucide="inbox" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                <span class="sidebar-label">Permintaan &amp; pengecualian</span>
+              </span>
+              <span class="sidebar-label px-1.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums">7</span>
+            </a>
+            <a href="#/attendance?tab=readiness" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-sm">
+              <i data-lucide="lock" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span class="sidebar-label">Kesiapan &amp; kunci payroll</span>
+            </a>
+            <a href="#/attendance?tab=approval-config" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-sm">
+              <i data-lucide="user-check" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span class="sidebar-label">Penugasan Peninjau</span>
+            </a>
+          </div>
+
+          <!-- 6. Operasional -->
+          <div class="flex flex-col gap-0.5">
+            <span class="px-gutter-sm py-1 font-label text-label-sm text-light-on-surface-variant sidebar-label">Operasional</span>
+            <a href="#/visits" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-sm">
+              <i data-lucide="navigation" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span class="sidebar-label">Kunjungan</span>
+            </a>
+            <a href="#/timesheets" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-sm">
+              <i data-lucide="timer" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span class="sidebar-label">Timesheet</span>
+            </a>
+          </div>
+
+          <!-- 7. Payroll -->
+          <div class="flex flex-col gap-0.5">
+            <span class="px-gutter-sm py-1 font-label text-label-sm text-light-on-surface-variant sidebar-label">Payroll</span>
+            <a href="#/payroll" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-sm">
+              <i data-lucide="sliders" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span class="sidebar-label">Aturan Payroll</span>
+            </a>
+            <a href="#/payroll/runs" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-sm">
+              <i data-lucide="wallet" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span class="sidebar-label">Proses Payroll</span>
+            </a>
+          </div>
+
+          <!-- 8. Keuangan & Laporan -->
+          <div class="flex flex-col gap-0.5">
+            <span class="px-gutter-sm py-1 font-label text-label-sm text-light-on-surface-variant sidebar-label">Keuangan &amp; Laporan</span>
+            <a href="#/invoices" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-sm">
+              <i data-lucide="receipt" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span class="sidebar-label">Invoice</span>
+            </a>
+            <a href="#/payslips" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-sm">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span class="sidebar-label">Slip Gaji</span>
+            </a>
+            <a href="#/reports" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-sm">
+              <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span class="sidebar-label">Laporan</span>
+            </a>
+          </div>
+
+          <!-- 9. Akun -->
+          <div class="flex flex-col gap-0.5">
+            <span class="px-gutter-sm py-1 font-label text-label-sm text-light-on-surface-variant sidebar-label">Akun</span>
+            <a href="#/sessions" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-sm">
+              <i data-lucide="monitor-smartphone" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span class="sidebar-label">Sesi saya</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-light-outline-variant sidebar-label">
+        <p class="font-body text-body-sm text-light-on-surface-variant">Portal Perusahaan</p>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Global Topbar (60px) -->
+      <header class="h-[60px] bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <!-- Workspace Selector -->
+        <div class="relative flex items-center">
+          <button id="workspace-trigger" type="button" aria-expanded="false" class="inline-flex items-center gap-2 px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <i data-lucide="building" class="w-4 h-4 text-light-primary" aria-hidden="true"></i>
+            <span id="workspace-current-label" class="font-label text-label-md text-light-on-surface">PT. Jam Asia Properti · Aktif</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-light-on-surface-variant" aria-hidden="true"></i>
+          </button>
+
+          <div id="workspace-dropdown" hidden class="absolute left-0 top-12 w-80 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-lg p-gutter-sm z-30">
+            <div class="relative mb-gutter-sm">
+              <i data-lucide="search" class="w-4 h-4 text-light-on-surface-variant absolute left-2.5 top-2.5 pointer-events-none" aria-hidden="true"></i>
+              <input id="workspace-search" type="search" placeholder="Cari ruang kerja..." class="w-full pl-8 pr-2.5 py-1.5 rounded border border-light-outline-variant text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <button type="button" data-workspace="PT. Jam Asia Properti · Aktif" class="workspace-option w-full text-left px-2.5 py-2 rounded bg-light-surface-container-low text-light-on-surface flex items-center justify-between">
+                <span class="font-label text-label-md">PT. Jam Asia Properti</span>
+                <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Aktif</span>
+              </button>
+              <button type="button" data-workspace="PT. Nusantara Logistik · Aktif" class="workspace-option w-full text-left px-2.5 py-2 rounded hover:bg-light-surface-container-low text-light-on-surface flex items-center justify-between">
+                <span class="font-body text-body-sm">PT. Nusantara Logistik</span>
+                <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Aktif</span>
+              </button>
+              <button id="workspace-clear" type="button" class="w-full text-left px-2.5 py-1.5 mt-1 border-t border-light-outline-variant text-light-on-surface-variant hover:text-light-error font-body text-body-sm">
+                Kosongkan pilihan (uji empty state)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Account Menu -->
+        <div class="relative flex items-center">
+          <button id="account-trigger" type="button" aria-expanded="false" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center font-label text-label-sm">KA</span>
+            <span class="font-label text-label-md text-light-on-surface">KerjaIndo Assist</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-light-on-surface-variant" aria-hidden="true"></i>
+          </button>
+
+          <div id="account-dropdown" hidden class="absolute right-0 top-12 w-56 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-lg p-1.5 z-30">
+            <div class="px-2.5 py-2 border-b border-light-outline-variant mb-1">
+              <p class="font-label text-label-md text-light-on-surface">KerjaIndo Assist</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Admin Perusahaan</p>
+            </div>
+            <a href="#/sessions" class="flex items-center gap-2 px-2.5 py-1.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm">
+              <i data-lucide="monitor-smartphone" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Sesi saya</span>
+            </a>
+            <button type="button" class="w-full flex items-center gap-2 px-2.5 py-1.5 rounded text-light-error hover:bg-light-error-container font-label text-label-md">
+              <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Keluar</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Workspace Empty State -->
+      <div id="workspace-empty-state" hidden class="p-gutter-xl flex-1 flex items-center justify-center">
+        <div class="max-w-md w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+          <span class="w-12 h-12 rounded-full bg-light-surface-container text-light-primary inline-flex items-center justify-center">
+            <i data-lucide="building-2" class="w-6 h-6" aria-hidden="true"></i>
+          </span>
+          <div>
+            <h2 class="font-headline text-headline-md text-light-on-surface mb-1">Silakan pilih ruang kerja</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Pilih perusahaan atau entitas aktif pada pemilih ruang kerja di pojok kiri atas untuk memuat data dasbor dan operasional.</p>
+          </div>
+          <button id="restore-workspace-btn" type="button" class="px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+            Pilih PT. Jam Asia Properti
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Dashboard Content -->
+      <main id="main-content" class="flex-1 p-gutter-lg max-w-[1440px] w-full mx-auto flex flex-col gap-section">
+        <!-- Page Header -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <h1 class="font-headline text-headline-lg text-light-on-surface">Dasbor perusahaan</h1>
+              <span class="px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-sm">Pusat Pemantauan</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Ringkasan kehadiran harian, pengajuan cuti &amp; izin, serta aktivitas terbaru ruang kerja.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="font-body text-body-sm text-light-on-surface-variant">Diperbarui otomatis setiap 1 menit</span>
+            <select aria-label="Pilih periode dasbor" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-1.5 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option selected>7 hari terakhir</option>
+              <option>14 hari terakhir</option>
+              <option>1 bulan terakhir</option>
+            </select>
+            <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change">
+              <i data-lucide="refresh-cw" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Perbarui</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid 9 KPI Cards -->
+        <section aria-label="Metrik Utama Hari Ini" class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-gutter-md">
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+            <header class="flex items-center justify-between">
+              <h3 class="font-label text-label-md text-light-on-surface-variant">Karyawan aktif</h3>
+              <i data-lucide="users" class="w-4 h-4 text-light-on-surface-variant" aria-hidden="true"></i>
+            </header>
+            <p class="font-headline text-headline-lg text-light-on-surface tabular-nums">248</p>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Total terdaftar</span>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+            <header class="flex items-center justify-between">
+              <h3 class="font-label text-label-md text-light-on-surface-variant">Sudah masuk hari ini</h3>
+              <i data-lucide="log-in" class="w-4 h-4 text-success" aria-hidden="true"></i>
+            </header>
+            <p class="font-headline text-headline-lg text-light-on-surface tabular-nums">196</p>
+            <span class="font-body text-body-sm text-on-success-container tabular-nums">79,0% dari aktif</span>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+            <header class="flex items-center justify-between">
+              <h3 class="font-label text-label-md text-light-on-surface-variant">Tidak lengkap</h3>
+              <i data-lucide="alert-circle" class="w-4 h-4 text-warning" aria-hidden="true"></i>
+            </header>
+            <p class="font-headline text-headline-lg text-light-on-surface tabular-nums">9</p>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Belum clock-out</span>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+            <header class="flex items-center justify-between">
+              <h3 class="font-label text-label-md text-light-on-surface-variant">Sedang istirahat</h3>
+              <i data-lucide="coffee" class="w-4 h-4 text-info" aria-hidden="true"></i>
+            </header>
+            <p class="font-headline text-headline-lg text-light-on-surface tabular-nums">18</p>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Sesi istirahat</span>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+            <header class="flex items-center justify-between">
+              <h3 class="font-label text-label-md text-light-on-surface-variant">Sudah pulang</h3>
+              <i data-lucide="log-out" class="w-4 h-4 text-light-on-surface-variant" aria-hidden="true"></i>
+            </header>
+            <p class="font-headline text-headline-lg text-light-on-surface tabular-nums">14</p>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Shift pagi selesai</span>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+            <header class="flex items-center justify-between">
+              <h3 class="font-label text-label-md text-light-on-surface-variant">Terlambat hari ini</h3>
+              <i data-lucide="clock-alert" class="w-4 h-4 text-light-error" aria-hidden="true"></i>
+            </header>
+            <p class="font-headline text-headline-lg text-light-error tabular-nums">11</p>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Melewati toleransi</span>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+            <header class="flex items-center justify-between">
+              <h3 class="font-label text-label-md text-light-on-surface-variant">Cuti hari ini</h3>
+              <i data-lucide="calendar-check" class="w-4 h-4 text-light-primary" aria-hidden="true"></i>
+            </header>
+            <p class="font-headline text-headline-lg text-light-on-surface tabular-nums">6</p>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Cuti disetujui</span>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+            <header class="flex items-center justify-between">
+              <h3 class="font-label text-label-md text-light-on-surface-variant">Izin hari ini</h3>
+              <i data-lucide="file-clock" class="w-4 h-4 text-light-on-surface-variant" aria-hidden="true"></i>
+            </header>
+            <p class="font-headline text-headline-lg text-light-on-surface tabular-nums">4</p>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Izin &amp; sakit</span>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+            <header class="flex items-center justify-between">
+              <h3 class="font-label text-label-md text-light-on-surface-variant">Pengajuan menunggu</h3>
+              <i data-lucide="hourglass" class="w-4 h-4 text-warning" aria-hidden="true"></i>
+            </header>
+            <p class="font-headline text-headline-lg text-warning tabular-nums">7</p>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Perlu tinjauan HR</span>
+          </article>
+        </section>
+
+        <!-- 4 Modern Visual Modules -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Module 1: Distribusi hari ini -->
+          <article class="lg:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <div>
+                <h2 class="font-headline text-headline-sm text-light-on-surface">Distribusi hari ini</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Proporsi status kehadiran 248 karyawan aktif</p>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">24 Des 2026</span>
+            </header>
+
+            <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden flex">
+              <div class="bg-success h-full" style="width: 66%" title="Sudah masuk"></div>
+              <div class="bg-info h-full" style="width: 7%" title="Sedang istirahat"></div>
+              <div class="bg-light-primary h-full" style="width: 6%" title="Sudah pulang"></div>
+              <div class="bg-warning h-full" style="width: 4%" title="Tidak lengkap"></div>
+              <div class="bg-light-surface-container-highest h-full" style="width: 17%" title="Belum masuk"></div>
+            </div>
+
+            <div class="flex flex-col divide-y divide-light-outline-variant">
+              <div class="py-2 flex items-center justify-between">
+                <span class="inline-flex items-center gap-2 font-body text-body-md text-light-on-surface"><span class="w-2 h-2 rounded-full bg-success"></span>Sudah masuk</span>
+                <span class="font-label text-label-md text-light-on-surface tabular-nums">164 (66,1%)</span>
+              </div>
+              <div class="py-2 flex items-center justify-between">
+                <span class="inline-flex items-center gap-2 font-body text-body-md text-light-on-surface"><span class="w-2 h-2 rounded-full bg-info"></span>Sedang istirahat</span>
+                <span class="font-label text-label-md text-light-on-surface tabular-nums">18 (7,3%)</span>
+              </div>
+              <div class="py-2 flex items-center justify-between">
+                <span class="inline-flex items-center gap-2 font-body text-body-md text-light-on-surface"><span class="w-2 h-2 rounded-full bg-light-primary"></span>Sudah pulang</span>
+                <span class="font-label text-label-md text-light-on-surface tabular-nums">14 (5,6%)</span>
+              </div>
+              <div class="py-2 flex items-center justify-between">
+                <span class="inline-flex items-center gap-2 font-body text-body-md text-light-on-surface"><span class="w-2 h-2 rounded-full bg-warning"></span>Tidak lengkap</span>
+                <span class="font-label text-label-md text-light-on-surface tabular-nums">9 (3,6%)</span>
+              </div>
+              <div class="py-2 flex items-center justify-between">
+                <span class="inline-flex items-center gap-2 font-body text-body-md text-light-on-surface"><span class="w-2 h-2 rounded-full bg-light-surface-container-highest"></span>Belum masuk</span>
+                <span class="font-label text-label-md text-light-on-surface tabular-nums">43 (17,4%)</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Module 2: Pengajuan Cuti & Izin -->
+          <article class="lg:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <div>
+                <h2 class="font-headline text-headline-sm text-light-on-surface">Pengajuan Cuti &amp; Izin</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Ringkasan status pengajuan pada periode berjalan</p>
+              </div>
+              <a href="#/attendance?tab=requests" class="font-label text-label-md text-light-primary-container hover:underline">Kelola pengajuan →</a>
+            </header>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-sm">
+              <div class="p-gutter-md rounded bg-warning-container flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-warning-container">Menunggu</span>
+                <span class="font-headline text-headline-md text-on-warning-container tabular-nums">7</span>
+              </div>
+              <div class="p-gutter-md rounded bg-info-container flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-info-container">Perlu perbaikan</span>
+                <span class="font-headline text-headline-md text-on-info-container tabular-nums">3</span>
+              </div>
+              <div class="p-gutter-md rounded bg-success-container flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-success-container">Disetujui</span>
+                <span class="font-headline text-headline-md text-on-success-container tabular-nums">42</span>
+              </div>
+              <div class="p-gutter-md rounded bg-light-error-container flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-error-container">Ditolak</span>
+                <span class="font-headline text-headline-md text-light-on-error-container tabular-nums">4</span>
+              </div>
+              <div class="p-gutter-md rounded bg-neutral-badge flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-neutral-badge">Dibatalkan</span>
+                <span class="font-headline text-headline-md text-on-neutral-badge tabular-nums">2</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Module 3: Tren kehadiran 7 hari -->
+          <article class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <div>
+                <h2 class="font-headline text-headline-sm text-light-on-surface">Tren kehadiran 7 hari</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Rekap harian hadir, terlambat, cuti, izin, dan istirahat</p>
+              </div>
+            </header>
+
+            <div class="grid grid-cols-7 gap-2 items-end h-28 pt-2 px-3 bg-light-surface-container-low rounded border border-light-outline-variant">
+              <div class="flex flex-col items-center gap-1 h-full justify-end pb-1">
+                <div class="w-full max-w-[24px] bg-light-primary rounded-t" style="height: 82%"></div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">18</span>
+              </div>
+              <div class="flex flex-col items-center gap-1 h-full justify-end pb-1">
+                <div class="w-full max-w-[24px] bg-light-primary rounded-t" style="height: 85%"></div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">19</span>
+              </div>
+              <div class="flex flex-col items-center gap-1 h-full justify-end pb-1">
+                <div class="w-full max-w-[24px] bg-light-primary rounded-t" style="height: 78%"></div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">20</span>
+              </div>
+              <div class="flex flex-col items-center gap-1 h-full justify-end pb-1">
+                <div class="w-full max-w-[24px] bg-light-surface-container-highest rounded-t" style="height: 36%"></div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">21</span>
+              </div>
+              <div class="flex flex-col items-center gap-1 h-full justify-end pb-1">
+                <div class="w-full max-w-[24px] bg-light-primary rounded-t" style="height: 88%"></div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">22</span>
+              </div>
+              <div class="flex flex-col items-center gap-1 h-full justify-end pb-1">
+                <div class="w-full max-w-[24px] bg-light-primary rounded-t" style="height: 84%"></div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">23</span>
+              </div>
+              <div class="flex flex-col items-center gap-1 h-full justify-end pb-1">
+                <div class="w-full max-w-[24px] bg-light-primary-container rounded-t" style="height: 80%"></div>
+                <span class="font-mono text-mono-sm text-light-primary-container">24</span>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto border border-light-outline-variant rounded">
+              <table class="w-full border-collapse text-left">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-3 py-2 font-label text-label-sm text-light-on-surface-variant uppercase">TANGGAL</th>
+                    <th scope="col" class="px-3 py-2 font-label text-label-sm text-light-on-surface-variant uppercase">HADIR</th>
+                    <th scope="col" class="px-3 py-2 font-label text-label-sm text-light-on-surface-variant uppercase">TERLAMBAT</th>
+                    <th scope="col" class="px-3 py-2 font-label text-label-sm text-light-on-surface-variant uppercase">CUTI</th>
+                    <th scope="col" class="px-3 py-2 font-label text-label-sm text-light-on-surface-variant uppercase">IZIN</th>
+                    <th scope="col" class="px-3 py-2 font-label text-label-sm text-light-on-surface-variant uppercase">ISTIRAHAT</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant font-body text-body-sm tabular-nums">
+                  <tr class="hover:bg-light-surface-container-low"><td class="px-3 py-2">24 Des 2026</td><td class="px-3 py-2">196</td><td class="px-3 py-2 text-light-error">11</td><td class="px-3 py-2">6</td><td class="px-3 py-2">4</td><td class="px-3 py-2">18</td></tr>
+                  <tr class="hover:bg-light-surface-container-low"><td class="px-3 py-2">23 Des 2026</td><td class="px-3 py-2">212</td><td class="px-3 py-2">8</td><td class="px-3 py-2">5</td><td class="px-3 py-2">3</td><td class="px-3 py-2">204</td></tr>
+                  <tr class="hover:bg-light-surface-container-low"><td class="px-3 py-2">22 Des 2026</td><td class="px-3 py-2">218</td><td class="px-3 py-2">6</td><td class="px-3 py-2">4</td><td class="px-3 py-2">2</td><td class="px-3 py-2">210</td></tr>
+                  <tr class="hover:bg-light-surface-container-low"><td class="px-3 py-2">21 Des 2026</td><td class="px-3 py-2">92</td><td class="px-3 py-2">2</td><td class="px-3 py-2">0</td><td class="px-3 py-2">1</td><td class="px-3 py-2">88</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Module 4: Aktivitas terbaru -->
+          <article class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-sm text-light-on-surface">Aktivitas terbaru</h2>
+              <a href="#/attendance?tab=requests" class="font-label text-label-md text-light-primary-container hover:underline">Permintaan &amp; pengecualian</a>
+            </header>
+
+            <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter aktivitas">
+              <button type="button" class="px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Tampilkan semua</button>
+              <button type="button" class="px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Menunggu tinjauan</button>
+              <button type="button" class="px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Pengajuan</button>
+              <button type="button" class="px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Absensi</button>
+              <button type="button" class="px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Profil</button>
+            </div>
+
+            <ul class="flex flex-col divide-y divide-light-outline-variant">
+              <li class="py-2.5 flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <p class="font-label text-label-md text-light-on-surface">Raka Pratama mengajukan koreksi absensi</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Unit Operasional · 08:42 WIB</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0">Menunggu</span>
+              </li>
+              <li class="py-2.5 flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <p class="font-label text-label-md text-light-on-surface">Siti Rahmawati absen di luar geofence</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Cabang Makassar · 08:15 WIB</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm shrink-0">Pengecualian</span>
+              </li>
+              <li class="py-2.5 flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <p class="font-label text-label-md text-light-on-surface text-balance">Dewi Lestari mengajukan cuti tahunan (2 hari)</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Divisi Keuangan · 07:50 WIB</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-sm shrink-0">Pengajuan</span>
+              </li>
+              <li class="py-2.5 flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <p class="font-label text-label-md text-light-on-surface">Budi Santoso melengkapi rekening BCA</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Profil Pekerja · Kemarin, 17:12 WIB</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">Profil</span>
+              </li>
+            </ul>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+
+      const sidebar = document.getElementById('sidebar');
+      const toggleBtn = document.getElementById('sidebar-toggle');
+      const labels = document.querySelectorAll('.sidebar-label');
+      let collapsed = false;
+
+      if (toggleBtn && sidebar) {
+        toggleBtn.addEventListener('click', function () {
+          collapsed = !collapsed;
+          sidebar.classList.toggle('w-[256px]', !collapsed);
+          sidebar.classList.toggle('w-[68px]', collapsed);
+          labels.forEach(function (el) { el.toggleAttribute('hidden', collapsed); });
+        });
+      }
+
+      const wsTrigger = document.getElementById('workspace-trigger');
+      const wsDropdown = document.getElementById('workspace-dropdown');
+      const wsLabel = document.getElementById('workspace-current-label');
+      const wsEmpty = document.getElementById('workspace-empty-state');
+      const mainContent = document.getElementById('main-content');
+      const wsClear = document.getElementById('workspace-clear');
+      const restoreBtn = document.getElementById('restore-workspace-btn');
+
+      if (wsTrigger && wsDropdown) {
+        wsTrigger.addEventListener('click', function () {
+          const isHidden = wsDropdown.hasAttribute('hidden');
+          wsDropdown.toggleAttribute('hidden', !isHidden);
+          wsTrigger.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+
+      document.querySelectorAll('.workspace-option').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          wsLabel.textContent = btn.getAttribute('data-workspace');
+          wsDropdown.setAttribute('hidden', '');
+          wsEmpty.setAttribute('hidden', '');
+          mainContent.removeAttribute('hidden');
+        });
+      });
+
+      if (wsClear) {
+        wsClear.addEventListener('click', function () {
+          wsLabel.textContent = 'Pilih ruang kerja...';
+          wsDropdown.setAttribute('hidden', '');
+          mainContent.setAttribute('hidden', '');
+          wsEmpty.removeAttribute('hidden');
+        });
+      }
+
+      if (restoreBtn) {
+        restoreBtn.addEventListener('click', function () {
+          wsLabel.textContent = 'PT. Jam Asia Properti · Aktif';
+          wsEmpty.setAttribute('hidden', '');
+          mainContent.removeAttribute('hidden');
+        });
+      }
+
+      const accTrigger = document.getElementById('account-trigger');
+      const accDropdown = document.getElementById('account-dropdown');
+      if (accTrigger && accDropdown) {
+        accTrigger.addEventListener('click', function () {
+          const isHidden = accDropdown.hasAttribute('hidden');
+          accDropdown.toggleAttribute('hidden', !isHidden);
+          accTrigger.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+    })();
+  </script>
+  <script src="./styles/sidebar.js"></script>
+</body>
+</html>

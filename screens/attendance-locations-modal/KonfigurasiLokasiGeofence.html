@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Konfigurasi Lokasi &amp; Geofence — KerjaIndo HRIS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div id="app-shell" class="min-h-screen flex bg-light-surface relative">
+    <!-- Slim Collapsible Sidebar -->
+    <aside id="sidebar" class="w-[256px] shrink-0 min-h-screen bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between">
+      <div>
+        <div class="h-[60px] px-gutter-md border-b border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+          <a href="#/dashboard" class="flex items-center gap-gutter-sm min-w-0">
+            <img src="../../uploads/image-bf527b.png" alt="Logo KerjaIndo" class="h-6 w-auto object-contain">
+          </a>
+          <button type="button" aria-label="Perkecil atau perluas sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant">
+            <i data-lucide="panel-left-close" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <nav aria-label="Navigasi utama" class="p-gutter-sm flex flex-col gap-gutter-md overflow-y-auto">
+          <div class="flex flex-col gap-0.5">
+            <span class="px-gutter-sm py-1 font-label text-label-sm text-light-on-surface-variant">Utama</span>
+            <a href="#/dashboard" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant font-body text-body-sm"><i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Dasbor</span></a>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span class="px-gutter-sm py-1 font-label text-label-sm text-light-on-surface-variant">Organisasi &amp; Pekerja</span>
+            <a href="#/organization" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant font-body text-body-sm"><i data-lucide="building-2" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Organisasi</span></a>
+            <a href="#/workers" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant font-body text-body-sm"><i data-lucide="users" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Daftar Pekerja</span></a>
+            <a href="#/workers?tab=archive" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant font-body text-body-sm"><i data-lucide="archive" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Arsip</span></a>
+            <a href="#/imports/portal" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant font-body text-body-sm"><i data-lucide="cloud-download" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Impor Portal</span></a>
+            <a href="#/contracts" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant font-body text-body-sm"><i data-lucide="file-text" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Kontrak PKWT</span></a>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span class="px-gutter-sm py-1 font-label text-label-sm text-light-on-surface-variant">Konfigurasi Absensi</span>
+            <a href="#/attendance?tab=patterns" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant font-body text-body-sm"><i data-lucide="calendar-range" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Pola kerja tetap</span></a>
+            <a href="#/attendance?tab=shifts" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant font-body text-body-sm"><i data-lucide="clock" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Shift</span></a>
+            <a href="#/attendance?tab=rotations" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant font-body text-body-sm"><i data-lucide="repeat" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Pola shift berulang</span></a>
+            <a href="#/attendance?tab=locations" aria-current="page" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded bg-light-surface-container text-light-primary font-label text-label-md"><i data-lucide="map-pin" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Lokasi &amp; geofence</span></a>
+            <a href="#/attendance?tab=policies" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant font-body text-body-sm"><i data-lucide="shield-check" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Kebijakan</span></a>
+            <a href="#/attendance?tab=formats" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant font-body text-body-sm"><i data-lucide="sliders-horizontal" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Format &amp; pemetaan</span></a>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span class="px-gutter-sm py-1 font-label text-label-sm text-light-on-surface-variant">Operasional Absensi</span>
+            <a href="#/attendance?tab=import" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant font-body text-body-sm"><i data-lucide="upload" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Impor</span></a>
+            <a href="#/attendance?tab=days" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant font-body text-body-sm"><i data-lucide="check-square" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Status kehadiran</span></a>
+            <a href="#/attendance?tab=roster" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant font-body text-body-sm"><i data-lucide="calendar-days" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Jadwal kerja</span></a>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span class="px-gutter-sm py-1 font-label text-label-sm text-light-on-surface-variant">Tinjauan Absensi</span>
+            <a href="#/attendance?tab=requests" class="flex items-center justify-between gap-2 px-gutter-sm py-1.5 rounded text-light-on-surface-variant font-body text-body-sm"><span class="flex items-center gap-2.5"><i data-lucide="inbox" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Permintaan &amp; pengecualian</span></span><span class="px-1.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums">7</span></a>
+            <a href="#/attendance?tab=readiness" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant font-body text-body-sm"><i data-lucide="lock" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Kesiapan &amp; kunci payroll</span></a>
+            <a href="#/attendance?tab=approval-config" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant font-body text-body-sm"><i data-lucide="user-check" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Penugasan Peninjau</span></a>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span class="px-gutter-sm py-1 font-label text-label-sm text-light-on-surface-variant">Operasional</span>
+            <a href="#/visits" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant font-body text-body-sm"><i data-lucide="navigation" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Kunjungan</span></a>
+            <a href="#/timesheets" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant font-body text-body-sm"><i data-lucide="timer" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Timesheet</span></a>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span class="px-gutter-sm py-1 font-label text-label-sm text-light-on-surface-variant">Payroll</span>
+            <a href="#/payroll" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant font-body text-body-sm"><i data-lucide="sliders" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Aturan Payroll</span></a>
+            <a href="#/payroll/runs" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant font-body text-body-sm"><i data-lucide="wallet" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Proses Payroll</span></a>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span class="px-gutter-sm py-1 font-label text-label-sm text-light-on-surface-variant">Keuangan &amp; Laporan</span>
+            <a href="#/invoices" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant font-body text-body-sm"><i data-lucide="receipt" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Invoice</span></a>
+            <a href="#/payslips" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant font-body text-body-sm"><i data-lucide="file-spreadsheet" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Slip Gaji</span></a>
+            <a href="#/reports" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant font-body text-body-sm"><i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Laporan</span></a>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span class="px-gutter-sm py-1 font-label text-label-sm text-light-on-surface-variant">Akun</span>
+            <a href="#/sessions" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant font-body text-body-sm"><i data-lucide="monitor-smartphone" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Sesi saya</span></a>
+          </div>
+        </nav>
+      </div>
+      <div class="p-gutter-md border-t border-light-outline-variant">
+        <p class="font-body text-body-sm text-light-on-surface-variant">Portal Perusahaan</p>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-[60px] bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <button type="button" class="inline-flex items-center gap-2 px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest">
+          <i data-lucide="building" class="w-4 h-4 text-light-primary" aria-hidden="true"></i>
+          <span class="font-label text-label-md text-light-on-surface">PT. Jam Asia Properti · Aktif</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 text-light-on-surface-variant" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded">
+          <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center font-label text-label-sm">KA</span>
+          <span class="font-label text-label-md text-light-on-surface">KerjaIndo Assist</span>
+        </button>
+      </header>
+
+      <main class="flex-1 p-gutter-lg max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-surface">Lokasi &amp; geofence</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Atur titik koordinat kantor dan radius validasi absensi seluler.</p>
+        </div>
+
+        <div role="note" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-gutter-md py-2.5 flex items-center gap-2">
+          <i data-lucide="info" class="w-4 h-4 text-info shrink-0" aria-hidden="true"></i>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Catatan aturan: Geofence hanya memvalidasi absensi seluler dan <strong class="text-light-on-surface">tidak mengevaluasi data impor fingerprint/manual</strong>.</p>
+        </div>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+          <table class="w-full border-collapse text-left">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-md py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase">LOKASI</th>
+                <th scope="col" class="px-gutter-md py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase">KOORDINAT &amp; RADIUS</th>
+                <th scope="col" class="px-gutter-md py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase">MODE EFEKTIF</th>
+                <th scope="col" class="px-gutter-md py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase text-right">AKSI</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant font-body text-body-sm">
+              <tr>
+                <td class="px-gutter-md py-3 font-label text-label-md">Kantor Pusat Makassar</td>
+                <td class="px-gutter-md py-3 font-mono text-mono-sm tabular-nums">-5.147665, 119.432732 · 150 m</td>
+                <td class="px-gutter-md py-3"><span class="px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">Blokir di luar radius</span></td>
+                <td class="px-gutter-md py-3 text-right"><button type="button" class="px-3 py-1 rounded border border-light-outline-variant font-label text-label-sm">Konfigurasi</button></td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-3 font-label text-label-md">Gudang Maros</td>
+                <td class="px-gutter-md py-3 font-mono text-mono-sm tabular-nums">-5.004120, 119.572810 · 250 m</td>
+                <td class="px-gutter-md py-3"><span class="px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-sm">Informasi saja</span></td>
+                <td class="px-gutter-md py-3 text-right"><button type="button" class="px-3 py-1 rounded border border-light-outline-variant font-label text-label-sm">Konfigurasi</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+
+    <!-- Split-Layout Modal: Konfigurasi Lokasi & Geofence -->
+    <div role="dialog" aria-modal="true" aria-labelledby="geofence-modal-title" class="fixed inset-0 z-40 bg-light-scrim/40 flex items-center justify-center p-gutter-lg">
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md max-w-4xl w-full shadow-xl overflow-hidden flex flex-col">
+        <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-start justify-between gap-gutter-md">
+          <div>
+            <h2 id="geofence-modal-title" class="font-headline text-headline-md text-light-on-surface">Konfigurasi Lokasi &amp; Geofence</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Kantor Pusat Makassar (Asia/Makassar)</p>
+          </div>
+          <button type="button" aria-label="Tutup modal" class="p-1 rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </header>
+
+        <!-- Split Layout: Left Form Controls, Right Interactive Map -->
+        <div class="p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <!-- Left Column: Form -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-1.5">
+              <label for="gmaps-link" class="font-label text-label-md text-light-on-surface">Tautan Google Maps</label>
+              <div class="flex items-center gap-gutter-sm">
+                <input id="gmaps-link" type="url" value="https://maps.google.com/?q=-5.147665,119.432732" class="flex-1 min-w-0 rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <button type="button" class="px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container text-light-primary font-label text-label-sm shrink-0">
+                  Gunakan lokasi
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-surface">Latitude</span>
+                <input type="text" value="-5.147665" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-2 font-mono text-mono-sm text-light-on-surface tabular-nums">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-surface">Longitude</span>
+                <input type="text" value="119.432732" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-2 font-mono text-mono-sm text-light-on-surface tabular-nums">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-surface">Radius (m)</span>
+                <input type="number" value="150" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-2 font-mono text-mono-sm text-light-on-surface tabular-nums">
+              </label>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface">Mode penerapan</span>
+              <div class="flex flex-col gap-2">
+                <label class="flex items-start gap-2.5 p-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest cursor-pointer">
+                  <input type="radio" name="geofence-mode" class="mt-0.5 text-light-primary focus:ring-light-primary">
+                  <div>
+                    <span class="font-label text-label-md text-light-on-surface block">Informasi saja</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">Catat koordinat absensi tanpa peringatan.</span>
+                  </div>
+                </label>
+                <label class="flex items-start gap-2.5 p-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest cursor-pointer">
+                  <input type="radio" name="geofence-mode" class="mt-0.5 text-light-primary focus:ring-light-primary">
+                  <div>
+                    <span class="font-label text-label-md text-light-on-surface block">Peringatan</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">Izinkan absensi dan tandai sebagai pengecualian.</span>
+                  </div>
+                </label>
+                <label class="flex items-start gap-2.5 p-2.5 rounded border-2 border-light-primary bg-light-surface-container-low cursor-pointer">
+                  <input type="radio" name="geofence-mode" checked class="mt-0.5 text-light-primary focus:ring-light-primary">
+                  <div>
+                    <span class="font-label text-label-md text-light-primary block">Blokir di luar radius</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">Tolak absensi jika pekerja berada di luar radius.</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Map -->
+          <div class="lg:col-span-6 flex flex-col gap-2">
+            <span class="font-label text-label-md text-light-on-surface">Pratinjau Peta Geofence</span>
+            <div class="relative flex-1 min-h-[280px] rounded-md border border-light-outline-variant bg-light-surface-container-low overflow-hidden flex items-center justify-center">
+              <svg viewBox="0 0 400 300" class="w-full h-full" aria-label="Peta interaktif lokasi geofence">
+                <rect width="400" height="300" fill="#F8FAFC" />
+                <path d="M0 70 L400 110 M0 205 L400 170 M110 0 L145 300 M270 0 L245 300" stroke="#E2E8F0" stroke-width="6" fill="none" />
+                <path d="M60 0 L75 300 M330 0 L355 300 M0 250 L400 245" stroke="#F1F5F9" stroke-width="3" fill="none" />
+                <circle cx="200" cy="150" r="76" fill="#2563EB" fill-opacity="0.12" stroke="#1E3A5F" stroke-width="2" stroke-dasharray="5 4" />
+                <circle cx="200" cy="150" r="8" fill="#1E3A5F" stroke="#FFFFFF" stroke-width="2.5" />
+              </svg>
+              <div class="absolute top-2.5 left-2.5 bg-light-surface-container-lowest border border-light-outline-variant rounded px-2.5 py-1 flex items-center gap-1.5">
+                <i data-lucide="locate-fixed" class="w-3.5 h-3.5 text-light-primary" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-light-on-surface">Seret pin untuk menyesuaikan</span>
+              </div>
+              <div class="absolute bottom-2.5 right-2.5 bg-light-surface-container-lowest border border-light-outline-variant rounded px-2 py-0.5">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">OpenStreetMap · 150m</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-end gap-gutter-sm">
+          <button type="button" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg">Batal</button>
+          <button type="button" class="px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg">Simpan konfigurasi</button>
+        </footer>
+      </div>
+    </div>
+  </div>
+  <script>
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  </script>
+</body>
+</html>

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Pekerja — KerjaIndo HRIS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div id="app-shell" class="min-h-screen flex bg-light-surface">
+    <!-- Slim Collapsible Sidebar -->
+    <aside id="sidebar" class="w-[256px] shrink-0 min-h-screen bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between">
+      <div>
+        <div class="h-[60px] px-gutter-md border-b border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+          <a href="#/dashboard" class="flex items-center gap-gutter-sm min-w-0">
+            <img src="../../uploads/image-bf527b.png" alt="Logo KerjaIndo" class="h-6 w-auto object-contain">
+          </a>
+          <button type="button" aria-label="Perkecil atau perluas sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container">
+            <i data-lucide="panel-left-close" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <nav aria-label="Navigasi utama" class="p-gutter-sm flex flex-col gap-gutter-md overflow-y-auto">
+          <div class="flex flex-col gap-0.5">
+            <span class="px-gutter-sm py-1 font-label text-label-sm text-light-on-surface-variant">Utama</span>
+            <a href="#/dashboard" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-sm"><i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Dasbor</span></a>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span class="px-gutter-sm py-1 font-label text-label-sm text-light-on-surface-variant">Organisasi &amp; Pekerja</span>
+            <a href="#/organization" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-sm"><i data-lucide="building-2" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Organisasi</span></a>
+            <a href="#/workers" aria-current="page" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded bg-light-surface-container text-light-primary font-label text-label-md"><i data-lucide="users" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Daftar Pekerja</span></a>
+            <a href="#/workers?tab=archive" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-sm"><i data-lucide="archive" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Arsip</span></a>
+            <a href="#/imports/portal" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-sm"><i data-lucide="cloud-download" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Impor Portal</span></a>
+            <a href="#/contracts" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-sm"><i data-lucide="file-text" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Kontrak PKWT</span></a>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span class="px-gutter-sm py-1 font-label text-label-sm text-light-on-surface-variant">Konfigurasi Absensi</span>
+            <a href="#/attendance?tab=patterns" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-sm"><i data-lucide="calendar-range" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Pola kerja tetap</span></a>
+            <a href="#/attendance?tab=shifts" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-sm"><i data-lucide="clock" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Shift</span></a>
+            <a href="#/attendance?tab=rotations" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-sm"><i data-lucide="repeat" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Pola shift berulang</span></a>
+            <a href="#/attendance?tab=locations" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-sm"><i data-lucide="map-pin" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Lokasi &amp; geofence</span></a>
+            <a href="#/attendance?tab=policies" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-sm"><i data-lucide="shield-check" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Kebijakan</span></a>
+            <a href="#/attendance?tab=formats" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-sm"><i data-lucide="sliders-horizontal" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Format &amp; pemetaan</span></a>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span class="px-gutter-sm py-1 font-label text-label-sm text-light-on-surface-variant">Operasional Absensi</span>
+            <a href="#/attendance?tab=import" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-sm"><i data-lucide="upload" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Impor</span></a>
+            <a href="#/attendance?tab=days" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-sm"><i data-lucide="check-square" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Status kehadiran</span></a>
+            <a href="#/attendance?tab=roster" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-sm"><i data-lucide="calendar-days" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Jadwal kerja</span></a>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span class="px-gutter-sm py-1 font-label text-label-sm text-light-on-surface-variant">Tinjauan Absensi</span>
+            <a href="#/attendance?tab=requests" class="flex items-center justify-between gap-2 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-sm"><span class="flex items-center gap-2.5"><i data-lucide="inbox" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Permintaan &amp; pengecualian</span></span><span class="px-1.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums">7</span></a>
+            <a href="#/attendance?tab=readiness" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-sm"><i data-lucide="lock" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Kesiapan &amp; kunci payroll</span></a>
+            <a href="#/attendance?tab=approval-config" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-sm"><i data-lucide="user-check" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Penugasan Peninjau</span></a>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span class="px-gutter-sm py-1 font-label text-label-sm text-light-on-surface-variant">Operasional</span>
+            <a href="#/visits" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-sm"><i data-lucide="navigation" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Kunjungan</span></a>
+            <a href="#/timesheets" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-sm"><i data-lucide="timer" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Timesheet</span></a>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span class="px-gutter-sm py-1 font-label text-label-sm text-light-on-surface-variant">Payroll</span>
+            <a href="#/payroll" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-sm"><i data-lucide="sliders" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Aturan Payroll</span></a>
+            <a href="#/payroll/runs" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-sm"><i data-lucide="wallet" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Proses Payroll</span></a>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span class="px-gutter-sm py-1 font-label text-label-sm text-light-on-surface-variant">Keuangan &amp; Laporan</span>
+            <a href="#/invoices" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-sm"><i data-lucide="receipt" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Invoice</span></a>
+            <a href="#/payslips" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-sm"><i data-lucide="file-spreadsheet" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Slip Gaji</span></a>
+            <a href="#/reports" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-sm"><i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Laporan</span></a>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span class="px-gutter-sm py-1 font-label text-label-sm text-light-on-surface-variant">Akun</span>
+            <a href="#/sessions" class="flex items-center gap-2.5 px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-sm"><i data-lucide="monitor-smartphone" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Sesi saya</span></a>
+          </div>
+        </nav>
+      </div>
+      <div class="p-gutter-md border-t border-light-outline-variant">
+        <p class="font-body text-body-sm text-light-on-surface-variant">Portal Perusahaan</p>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Global Topbar (60px) -->
+      <header class="h-[60px] bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <button type="button" class="inline-flex items-center gap-2 px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low">
+          <i data-lucide="building" class="w-4 h-4 text-light-primary" aria-hidden="true"></i>
+          <span class="font-label text-label-md text-light-on-surface">PT. Jam Asia Properti · Aktif</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 text-light-on-surface-variant" aria-hidden="true"></i>
+        </button>
+
+        <button type="button" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded hover:bg-light-surface-container-low">
+          <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center font-label text-label-sm">KA</span>
+          <span class="font-label text-label-md text-light-on-surface">KerjaIndo Assist</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 text-light-on-surface-variant" aria-hidden="true"></i>
+        </button>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-lg max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-md">
+        <!-- Page Header & Clean Toolbar -->
+        <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface">Daftar Pekerja</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Kelola direktori pekerja, kelengkapan profil, undangan aktivasi, dan pengajuan arsip.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <a href="#/imports/portal" class="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">
+              <i data-lucide="cloud-download" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Impor Portal</span>
+            </a>
+            <button id="open-excel-modal" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Impor Excel</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">
+              <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Ekspor CSV</span>
+            </button>
+            <a href="#/workers/onboard" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="user-plus" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Tambah pekerja</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Contextual Selection Action Bar -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-gutter-md py-2.5 flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">
+              Pilih pekerja di halaman ini
+            </button>
+            <button type="button" class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">
+              Pilih semua hasil
+            </button>
+          </div>
+          <button type="button" disabled class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-primary text-light-on-primary opacity-40 cursor-not-allowed font-label text-label-sm">
+            <i data-lucide="mail" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span>Tinjau undangan (0/100)</span>
+          </button>
+        </div>
+
+        <!-- 1-Row Compact Filter Bar -->
+        <section aria-label="Filter pekerja" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+          <div class="md:col-span-6 relative flex items-center">
+            <i data-lucide="search" class="w-4 h-4 text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true"></i>
+            <input type="search" placeholder="Cari nama, kode pekerja, atau email..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-9 pr-3 py-2 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+          <div class="md:col-span-3">
+            <select aria-label="Status kepegawaian" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option>Status kepegawaian: Semua</option>
+              <option>Aktif</option>
+              <option>Cuti</option>
+              <option>Berakhir</option>
+              <option>Menunggu penempatan</option>
+            </select>
+          </div>
+          <div class="md:col-span-3">
+            <select aria-label="Kelengkapan profil" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option>Kelengkapan profil: Semua</option>
+              <option>Lengkap</option>
+              <option>Belum lengkap</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- Clean Workers Table with Contextual ••• Menu -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-left">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="w-10 px-gutter-md py-2.5"><input type="checkbox" aria-label="Pilih semua baris" class="rounded border-light-outline text-light-primary focus:ring-light-primary"></th>
+                  <th scope="col" class="px-gutter-md py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase">PEKERJA</th>
+                  <th scope="col" class="px-gutter-md py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase">STATUS</th>
+                  <th scope="col" class="px-gutter-md py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase">PENEMPATAN</th>
+                  <th scope="col" class="px-gutter-md py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase text-right">AKSI</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3.5"><input type="checkbox" aria-label="Pilih Raka Pratama" class="rounded border-light-outline text-light-primary focus:ring-light-primary"></td>
+                  <td class="px-gutter-md py-3.5">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="w-8 h-8 rounded-full bg-light-surface-container text-light-primary inline-flex items-center justify-center font-label text-label-sm shrink-0">RP</span>
+                      <div>
+                        <a href="#/workers?worker=KRJ-0142" class="font-label text-label-lg text-light-on-surface hover:text-light-primary-container">Raka Pratama</a>
+                        <p class="font-mono text-mono-sm text-light-on-surface-variant">KRJ-0142 · raka.pratama@jamasia.co.id</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-3.5">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">AKTIF</span>
+                  </td>
+                  <td class="px-gutter-md py-3.5">
+                    <div class="flex flex-col gap-0.5">
+                      <span class="inline-flex w-fit items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">AKTIF DAN LENGKAP</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant">Operasional Properti · Pengawas Lapangan</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-3.5 text-right relative">
+                    <button type="button" class="row-menu-btn inline-flex items-center justify-center w-8 h-8 rounded hover:bg-light-surface-container text-light-on-surface-variant" aria-label="Menu tindakan Raka Pratama">
+                      <i data-lucide="more-horizontal" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                    <div hidden class="row-menu-dropdown absolute right-4 top-12 w-44 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-lg p-1 text-left z-20">
+                      <a href="#/workers?worker=KRJ-0142" class="block px-2.5 py-1.5 rounded hover:bg-light-surface-container-low font-body text-body-sm text-light-on-surface">Lihat detail</a>
+                      <div class="my-1 border-t border-light-outline-variant"></div>
+                      <button type="button" class="w-full text-left px-2.5 py-1.5 rounded hover:bg-light-error-container font-label text-label-sm text-light-error">Arsipkan</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3.5"><input type="checkbox" aria-label="Pilih Siti Rahmawati" class="rounded border-light-outline text-light-primary focus:ring-light-primary"></td>
+                  <td class="px-gutter-md py-3.5">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="w-8 h-8 rounded-full bg-light-surface-container text-light-primary inline-flex items-center justify-center font-label text-label-sm shrink-0">SR</span>
+                      <div>
+                        <a href="#/workers?worker=KRJ-0158" class="font-label text-label-lg text-light-on-surface hover:text-light-primary-container">Siti Rahmawati</a>
+                        <p class="font-mono text-mono-sm text-light-on-surface-variant">KRJ-0158 · siti.r@jamasia.co.id</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-3.5">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">AKTIF</span>
+                  </td>
+                  <td class="px-gutter-md py-3.5">
+                    <div class="flex flex-col gap-0.5">
+                      <span class="inline-flex w-fit items-center px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">BELUM LENGKAP</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant">Cabang Makassar · Staf Administrasi</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-3.5 text-right">
+                    <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded hover:bg-light-surface-container text-light-on-surface-variant" aria-label="Menu tindakan Siti Rahmawati">
+                      <i data-lucide="more-horizontal" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3.5"><input type="checkbox" aria-label="Pilih Hendra Wijaya" class="rounded border-light-outline text-light-primary focus:ring-light-primary"></td>
+                  <td class="px-gutter-md py-3.5">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="w-8 h-8 rounded-full bg-warning-container text-on-warning-container inline-flex items-center justify-center font-label text-label-sm shrink-0">HW</span>
+                      <div>
+                        <a href="#/workers?worker=KRJ-0094" class="font-label text-label-lg text-light-on-surface hover:text-light-primary-container">Hendra Wijaya</a>
+                        <p class="font-mono text-mono-sm text-light-on-surface-variant">KRJ-0094 · hendra.w@jamasia.co.id</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-3.5">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">MENUNGGU ARSIP</span>
+                  </td>
+                  <td class="px-gutter-md py-3.5">
+                    <div class="flex flex-col gap-0.5">
+                      <span class="inline-flex w-fit items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">AKTIF DAN LENGKAP</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant">Keamanan &amp; Fasilitas · Teknisi</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-3.5 text-right">
+                    <button type="button" class="px-3 py-1 rounded border border-light-outline-variant bg-light-surface-container-low text-light-primary hover:bg-light-surface-container font-label text-label-sm whitespace-nowrap">Tinjau arsip</button>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3.5"><input type="checkbox" aria-label="Pilih Dewi Lestari" class="rounded border-light-outline text-light-primary focus:ring-light-primary"></td>
+                  <td class="px-gutter-md py-3.5">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="w-8 h-8 rounded-full bg-light-surface-container text-light-primary inline-flex items-center justify-center font-label text-label-sm shrink-0">DL</span>
+                      <div>
+                        <a href="#/workers?worker=KRJ-0112" class="font-label text-label-lg text-light-on-surface hover:text-light-primary-container">Dewi Lestari</a>
+                        <p class="font-mono text-mono-sm text-light-on-surface-variant">KRJ-0112 · dewi.lestari@jamasia.co.id</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-3.5">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">AKTIF</span>
+                  </td>
+                  <td class="px-gutter-md py-3.5">
+                    <div class="flex flex-col gap-0.5">
+                      <span class="inline-flex w-fit items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">AKTIF DAN LENGKAP</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant">Keuangan · Staf Akuntansi</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-3.5 text-right">
+                    <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded hover:bg-light-surface-container text-light-on-surface-variant" aria-label="Menu tindakan Dewi Lestari">
+                      <i data-lucide="more-horizontal" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="px-gutter-md py-2.5 border-t border-light-outline-variant bg-light-surface-container-low flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Menampilkan 1–4 dari 248 pekerja</span>
+            <div class="flex items-center gap-1">
+              <button type="button" disabled class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant opacity-40 cursor-not-allowed font-label text-label-sm">Sebelumnya</button>
+              <button type="button" class="px-2.5 py-1 rounded bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">1</button>
+              <button type="button" class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm tabular-nums">2</button>
+              <button type="button" class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm tabular-nums">3</button>
+              <button type="button" class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">Berikutnya</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Impor Excel -->
+  <dialog id="excel-modal" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-0 max-w-lg w-full shadow-lg">
+    <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+      <div>
+        <h2 class="font-headline text-headline-sm text-light-on-surface">Impor Pekerja dari Excel</h2>
+        <p class="font-body text-body-sm text-light-on-surface-variant">Unggah berkas .xlsx sesuai template resmi KerjaIndo.</p>
+      </div>
+      <button id="close-excel-modal" type="button" aria-label="Tutup" class="p-1 rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+      </button>
+    </header>
+    <div class="p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant">
+        <span class="font-body text-body-sm text-light-on-surface">Belum memiliki format kolom?</span>
+        <button type="button" class="inline-flex items-center gap-1 font-label text-label-md text-light-primary-container hover:underline">
+          <i data-lucide="download" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span>Unduh template</span>
+        </button>
+      </div>
+      <label class="border-2 border-dashed border-light-outline-variant rounded-md p-gutter-lg text-center cursor-pointer hover:border-light-primary flex flex-col items-center gap-1">
+        <i data-lucide="upload-cloud" class="w-7 h-7 text-light-primary" aria-hidden="true"></i>
+        <span class="font-label text-label-md text-light-on-surface">Pilih atau seret berkas .xlsx ke sini</span>
+        <span id="excel-filename" class="font-body text-body-sm text-light-on-surface-variant">Belum ada berkas dipilih</span>
+        <input id="excel-file-input" type="file" accept=".xlsx" class="sr-only">
+      </label>
+    </div>
+    <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-end gap-gutter-sm">
+      <button id="cancel-excel-modal" type="button" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md">Tutup</button>
+      <button id="preview-excel-btn" type="button" disabled class="px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary opacity-40 cursor-not-allowed font-label text-label-md">Pratinjau</button>
+    </footer>
+  </dialog>
+
+  <script>
+    (function () {
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+
+      const modal = document.getElementById('excel-modal');
+      const openBtn = document.getElementById('open-excel-modal');
+      const closeBtn = document.getElementById('close-excel-modal');
+      const cancelBtn = document.getElementById('cancel-excel-modal');
+      const fileInput = document.getElementById('excel-file-input');
+      const fileName = document.getElementById('excel-filename');
+      const previewBtn = document.getElementById('preview-excel-btn');
+
+      if (openBtn && modal) openBtn.addEventListener('click', function () { modal.showModal(); });
+      [closeBtn, cancelBtn].forEach(function (btn) {
+        if (btn && modal) btn.addEventListener('click', function () { modal.close(); });
+      });
+      if (fileInput && previewBtn && fileName) {
+        fileInput.addEventListener('change', function () {
+          if (fileInput.files && fileInput.files[0]) {
+            fileName.textContent = fileInput.files[0].name;
+            previewBtn.disabled = false;
+            previewBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+          }
+        });
+      }
+
+      document.querySelectorAll('.row-menu-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const dd = btn.parentElement.querySelector('.row-menu-dropdown');
+          if (dd) dd.toggleAttribute('hidden');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
