@@ -615,8 +615,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Pastikan hanya satu dropdown asli di header yang aktif & animasinya halus
+  // Pastikan hanya satu dropdown asli di header yang aktif & animasi in/out halus
   header.querySelectorAll('[id*="menu"], [id*="dropdown"], [role="menu"]').forEach((menu) => {
     menu.classList.add('ki-native-dropdown');
+  });
+  document.querySelectorAll('[role="dialog"]').forEach((dlg) => {
+    dlg.classList.add('ki-modal');
   });
 });

@@ -622,3 +622,112 @@ header {
   border-color: #DBEAFE !important;
   box-shadow: 0 14px 32px -10px rgba(29, 78, 216, 0.16), 0 4px 12px -4px rgba(15, 23, 42, 0.06) !important;
 }
+
+/* =========================================================
+ * Executive Corporate Redesign (Professional Style Refresh)
+ * + Smooth In/Out Dropdown & Modal Animations
+ * ========================================================= */
+:root {
+  --ki-brand-navy: #0F2942;
+  --ki-brand-cyan: #1D4ED8;
+  --ki-bg: #F3F6FA;
+  --ki-surface: #FFFFFF;
+  --ki-surface-subtle: #F7F9FC;
+  --ki-surface-muted: #ECF2F9;
+  --ki-border: #E2E8F0;
+  --ki-border-strong: #CBD5E1;
+}
+
+body {
+  background: radial-gradient(circle at top right, #E8F0FC 0%, #F3F6FA 42%, #F3F6FA 100%) !important;
+  color: #0F172A;
+}
+
+/* Polished Sidebar & Topbar */
+#sidebar {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAFCFF 100%) !important;
+  box-shadow: 1px 0 0 rgba(15, 41, 66, 0.05);
+}
+
+header {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1px 3px rgba(15, 41, 66, 0.04);
+}
+
+/* Refined Cards & KPI Tiles */
+main article,
+.ki-card,
+.ki-kpi-card {
+  border-radius: 14px !important;
+  border-color: rgba(203, 213, 225, 0.7) !important;
+  box-shadow: 0 1px 3px rgba(15, 41, 66, 0.04), 0 4px 12px -4px rgba(15, 41, 66, 0.04) !important;
+}
+
+main section[aria-label="Metrik Utama Hari Ini"] article {
+  position: relative;
+  overflow: hidden;
+}
+
+main section[aria-label="Metrik Utama Hari Ini"] article::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #1D4ED8, #38BDF8);
+  opacity: 0;
+  transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+main section[aria-label="Metrik Utama Hari Ini"] article:hover::before {
+  opacity: 1;
+}
+
+/* True Smooth In/Out Animation for Workspace & Profile Dropdowns */
+.ki-native-dropdown {
+  transform-origin: top left;
+  animation: none !important;
+  transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 240ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  will-change: opacity, transform;
+}
+
+.ki-native-dropdown[hidden] {
+  display: block !important;
+  opacity: 0 !important;
+  transform: translateY(-6px) scale(0.96) !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+.ki-native-dropdown:not([hidden]) {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  pointer-events: auto !important;
+  visibility: visible !important;
+}
+
+/* Crisp Professional Table Header & Rows */
+.ki-table thead th {
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 600;
+  color: #475569;
+  background-color: #F8FAFC;
+}
+
+/* Refined Buttons */
+button.bg-light-primary,
+button.bg-brand-navy {
+  background: linear-gradient(135deg, #1D4ED8 0%, #1E40AF 100%) !important;
+  box-shadow: 0 2px 8px -2px rgba(29, 78, 216, 0.4);
+}
+
+button.bg-light-primary:hover,
+button.bg-brand-navy:hover {
+  box-shadow: 0 6px 16px -4px rgba(29, 78, 216, 0.45);
+  transform: translateY(-1px);
+}
