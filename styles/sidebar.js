@@ -615,62 +615,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 2. Smooth dropdown untuk pemilih perusahaan & menu akun profil
-  const closeAllDropdowns = () => {
-    document.querySelectorAll('.ki-dropdown-panel.is-open').forEach((p) => p.classList.remove('is-open'));
-  };
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest('.ki-dropdown-anchor')) closeAllDropdowns();
+  // Pastikan hanya satu dropdown asli di header yang aktif & animasinya halus
+  header.querySelectorAll('[id*="menu"], [id*="dropdown"], [role="menu"]').forEach((menu) => {
+    menu.classList.add('ki-native-dropdown');
   });
-
-  // Cari tombol pemilih perusahaan di sisi kiri topbar
-  const topbarButtons = Array.from(header.querySelectorAll('button'));
-  const workspaceBtn = topbarButtons.find((b) => /PT |Perusahaan|Ruang Kerja|Nusantara|Karya/i.test(b.textContent));
-  if (workspaceBtn) {
-    workspaceBtn.parentElement?.classList.add('ki-dropdown-anchor', 'relative');
-    const panel = document.createElement('div');
-    panel.className = 'ki-dropdown-panel left-0';
-    ['PT Nusantara Karya Mandiri', 'PT KerjaIndo Solusi Digital', 'PT Nusantara Logistik Tbk'].forEach((name, idx) => {
-      const item = document.createElement('button');
-      item.type = 'button';
-      item.className = 'ki-dropdown-item';
-      item.innerHTML = `<span class="truncate">${name}</span>${idx === 0 ? '<span class="text-brand-cyan text-xs font-semibold">✓</span>' : ''}`;
-      item.addEventListener('click', () => {
-        const span = workspaceBtn.querySelector('span');
-        if (span) span.textContent = name;
-        closeAllDropdowns();
-      });
-      panel.appendChild(item);
-    });
-    workspaceBtn.parentElement?.appendChild(panel);
-    workspaceBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const willOpen = !panel.classList.contains('is-open');
-      closeAllDropdowns();
-      panel.classList.toggle('is-open', willOpen);
-    });
-  }
-
-  // Cari tombol menu akun profil di sisi kanan topbar
-  const profileBtn = topbarButtons.find((b) => /HR|Admin|Assist|Rina|Akun/i.test(b.textContent) && b !== workspaceBtn);
-  if (profileBtn) {
-    profileBtn.parentElement?.classList.add('ki-dropdown-anchor', 'relative');
-    const panel = document.createElement('div');
-    panel.className = 'ki-dropdown-panel right-0';
-    ['Profil Saya', 'Pengaturan Perusahaan', 'KerjaIndo Assist', 'Keluar'].forEach((label) => {
-      const item = document.createElement('button');
-      item.type = 'button';
-      item.className = 'ki-dropdown-item' + (label === 'Keluar' ? ' text-red-600' : '');
-      item.textContent = label;
-      item.addEventListener('click', () => closeAllDropdowns());
-      panel.appendChild(item);
-    });
-    profileBtn.parentElement?.appendChild(panel);
-    profileBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const willOpen = !panel.classList.contains('is-open');
-      closeAllDropdowns();
-      panel.classList.toggle('is-open', willOpen);
-    });
-  }
 });

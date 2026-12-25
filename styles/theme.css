@@ -563,3 +563,62 @@ section {
     padding: 10px 12px;
   }
 }
+
+/* =========================================================
+ * Blue & White Friendly Primary Theme + Smooth Native Dropdowns
+ * ========================================================= */
+:root {
+  --ki-brand-navy: #1D4ED8;
+  --ki-brand-cyan: #2563EB;
+  --ki-bg: #F5F9FF;
+  --ki-surface: #FFFFFF;
+  --ki-surface-subtle: #F8FBFF;
+  --ki-surface-muted: #EFF6FF;
+  --ki-border: #E2ECF8;
+  --ki-border-strong: #BFDBFE;
+}
+
+body {
+  background-color: var(--ki-bg) !important;
+}
+
+#sidebar,
+header {
+  background-color: #FFFFFF !important;
+  border-color: var(--ki-border) !important;
+}
+
+#sidebar nav a[aria-current="page"] {
+  background-color: #EFF6FF !important;
+  color: #1D4ED8 !important;
+  font-weight: 600;
+}
+
+#sidebar nav a:hover,
+#sidebar nav button.sidebar-section-label:hover {
+  background-color: #F0F6FF !important;
+  color: #1D4ED8 !important;
+}
+
+.bg-brand-navy,
+.bg-light-primary {
+  background-color: #1D4ED8 !important;
+}
+
+.text-brand-navy,
+.text-light-primary {
+  color: #1D4ED8 !important;
+}
+
+.ki-tab[aria-selected="true"] {
+  color: #1D4ED8;
+  border-bottom-color: #1D4ED8;
+}
+
+/* Smooth animation for the single built-in workspace & profile dropdown */
+.ki-native-dropdown {
+  animation: kiDropdownIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: top left;
+  border-color: #DBEAFE !important;
+  box-shadow: 0 14px 32px -10px rgba(29, 78, 216, 0.16), 0 4px 12px -4px rgba(15, 23, 42, 0.06) !important;
+}
