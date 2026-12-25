@@ -446,3 +446,120 @@ textarea:focus {
 section {
   transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* =========================================================
+ * Responsive Layout (Mobile & Tablet) + Smooth Dropdowns
+ * ========================================================= */
+@keyframes kiDropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ki-dropdown-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  z-index: 60;
+  min-width: 220px;
+  background-color: var(--ki-surface);
+  border: 1px solid var(--ki-border);
+  border-radius: var(--ki-radius-md);
+  box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.16), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
+  padding: 6px;
+  opacity: 0;
+  transform: translateY(-6px) scale(0.97);
+  pointer-events: none;
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ki-dropdown-panel.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.ki-dropdown-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--ki-text);
+  text-align: left;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.ki-dropdown-item:hover {
+  background-color: var(--ki-surface-muted);
+}
+
+.ki-mobile-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(2px);
+  z-index: 40;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ki-mobile-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ki-mobile-menu-btn {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  #sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    height: 100vh;
+    transform: translateX(-100%);
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.25);
+  }
+
+  #sidebar.is-mobile-open {
+    transform: translateX(0);
+  }
+
+  .ki-mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  header {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  main {
+    padding: 16px !important;
+  }
+}
+
+@media (max-width: 639px) {
+  .ki-card,
+  .ki-kpi-card {
+    padding: 14px;
+  }
+
+  .ki-table thead th,
+  .ki-table tbody td {
+    padding: 10px 12px;
+  }
+}

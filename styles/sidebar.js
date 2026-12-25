@@ -574,3 +574,103 @@ document.addEventListener('DOMContentLoaded', () => {
     group.appendChild(wrap);
   });
 });
+
+/* =========================================================
+ * Mobile Responsive Drawer & Smooth Workspace/Profile Menus
+ * ========================================================= */
+document.addEventListener('DOMContentLoaded', () => {
+  const sidebar = document.getElementById('sidebar');
+  const header = document.querySelector('header');
+  if (!sidebar || !header) return;
+
+  // 1. Mobile sidebar backdrop + hamburger button
+  const backdrop = document.createElement('div');
+  backdrop.className = 'ki-mobile-backdrop';
+  document.body.appendChild(backdrop);
+
+  const mobileBtn = document.createElement('button');
+  mobileBtn.type = 'button';
+  mobileBtn.setAttribute('aria-label', 'Buka menu navigasi');
+  mobileBtn.className =
+    'ki-mobile-menu-btn items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container shrink-0 mr-2';
+  mobileBtn.innerHTML =
+    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>';
+
+  const closeMobileSidebar = () => {
+    sidebar.classList.remove('is-mobile-open');
+    backdrop.classList.remove('is-open');
+  };
+
+  mobileBtn.addEventListener('click', () => {
+    const open = !sidebar.classList.contains('is-mobile-open');
+    sidebar.classList.toggle('is-mobile-open', open);
+    backdrop.classList.toggle('is-open', open);
+  });
+  backdrop.addEventListener('click', closeMobileSidebar);
+  header.insertBefore(mobileBtn, header.firstChild);
+
+  sidebar.querySelectorAll('nav a').forEach((a) => {
+    a.addEventListener('click', () => {
+      if (window.innerWidth < 1024) closeMobileSidebar();
+    });
+  });
+
+  // 2. Smooth dropdown untuk pemilih perusahaan & menu akun profil
+  const closeAllDropdowns = () => {
+    document.querySelectorAll('.ki-dropdown-panel.is-open').forEach((p) => p.classList.remove('is-open'));
+  };
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.ki-dropdown-anchor')) closeAllDropdowns();
+  });
+
+  // Cari tombol pemilih perusahaan di sisi kiri topbar
+  const topbarButtons = Array.from(header.querySelectorAll('button'));
+  const workspaceBtn = topbarButtons.find((b) => /PT |Perusahaan|Ruang Kerja|Nusantara|Karya/i.test(b.textContent));
+  if (workspaceBtn) {
+    workspaceBtn.parentElement?.classList.add('ki-dropdown-anchor', 'relative');
+    const panel = document.createElement('div');
+    panel.className = 'ki-dropdown-panel left-0';
+    ['PT Nusantara Karya Mandiri', 'PT KerjaIndo Solusi Digital', 'PT Nusantara Logistik Tbk'].forEach((name, idx) => {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'ki-dropdown-item';
+      item.innerHTML = `<span class="truncate">${name}</span>${idx === 0 ? '<span class="text-brand-cyan text-xs font-semibold">✓</span>' : ''}`;
+      item.addEventListener('click', () => {
+        const span = workspaceBtn.querySelector('span');
+        if (span) span.textContent = name;
+        closeAllDropdowns();
+      });
+      panel.appendChild(item);
+    });
+    workspaceBtn.parentElement?.appendChild(panel);
+    workspaceBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !panel.classList.contains('is-open');
+      closeAllDropdowns();
+      panel.classList.toggle('is-open', willOpen);
+    });
+  }
+
+  // Cari tombol menu akun profil di sisi kanan topbar
+  const profileBtn = topbarButtons.find((b) => /HR|Admin|Assist|Rina|Akun/i.test(b.textContent) && b !== workspaceBtn);
+  if (profileBtn) {
+    profileBtn.parentElement?.classList.add('ki-dropdown-anchor', 'relative');
+    const panel = document.createElement('div');
+    panel.className = 'ki-dropdown-panel right-0';
+    ['Profil Saya', 'Pengaturan Perusahaan', 'KerjaIndo Assist', 'Keluar'].forEach((label) => {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'ki-dropdown-item' + (label === 'Keluar' ? ' text-red-600' : '');
+      item.textContent = label;
+      item.addEventListener('click', () => closeAllDropdowns());
+      panel.appendChild(item);
+    });
+    profileBtn.parentElement?.appendChild(panel);
+    profileBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !panel.classList.contains('is-open');
+      closeAllDropdowns();
+      panel.classList.toggle('is-open', willOpen);
+    });
+  }
+});
