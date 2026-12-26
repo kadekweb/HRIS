@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk — KerjaIndo HRIS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="./tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="./styles/theme.css">
+  <style>
+    body {
+      background: radial-gradient(circle at top left, #EEF2FF 0%, #F6F7F9 45%, #F0F9FF 100%) !important;
+      color: #1E293B;
+      min-height: 100vh;
+    }
+    .login-card {
+      background: #FFFFFF;
+      border-radius: 24px;
+      border: 1px solid rgba(226, 232, 240, 0.7);
+      box-shadow: 0 20px 50px -20px rgba(15, 23, 42, 0.14), 0 4px 14px -4px rgba(15, 23, 42, 0.05);
+      animation: kiFadeSlideIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .login-input:focus {
+      border-color: #4F46E5 !important;
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12) !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .login-card { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center p-4 sm:p-6 antialiased">
+  <main class="w-full max-w-[440px]">
+    <div class="login-card p-6 sm:p-8 flex flex-col gap-6">
+      <!-- Brand Header -->
+      <div class="flex flex-col items-center text-center gap-3">
+        <a href="./index.html" class="inline-flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded-lg">
+          <img src="./uploads/image-bf527b.png" alt="Logo KerjaIndo" class="h-8 w-auto object-contain">
+        </a>
+        <div>
+          <h1 class="font-headline text-2xl font-bold text-slate-900 tracking-tight">Masuk ke KerjaIndo HRIS</h1>
+          <p class="text-sm text-slate-500 mt-1">Gunakan email, username, atau NIK terdaftar Anda. Sistem akan mengarahkan otomatis sesuai peran akun.</p>
+        </div>
+      </div>
+
+      <!-- Alert Message -->
+      <div id="login-alert" hidden role="alert" class="px-4 py-3 rounded-xl text-sm border flex items-start gap-2.5">
+        <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 mt-0.5"></i>
+        <span id="login-alert-text"></span>
+      </div>
+
+      <!-- Single Unified Login Form (No Role Toggle) -->
+      <form id="login-form" class="flex flex-col gap-4" novalidate>
+        <div class="flex flex-col gap-1.5">
+          <label for="identifier" class="text-sm font-medium text-slate-700">Email, Username, atau NIK</label>
+          <div class="relative">
+            <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              id="identifier"
+              name="identifier"
+              type="text"
+              autocomplete="username"
+              required
+              placeholder="Contoh: nama@perusahaan.co.id atau NIK"
+              class="login-input w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm text-slate-900 placeholder:text-slate-400 transition-all"
+            >
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="password" class="text-sm font-medium text-slate-700">Kata Sandi</label>
+          <div class="relative">
+            <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+              placeholder="Masukkan kata sandi Anda"
+              class="login-input w-full pl-10 pr-11 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm text-slate-900 placeholder:text-slate-400 transition-all"
+            >
+            <button
+              id="toggle-password"
+              type="button"
+              aria-label="Tampilkan kata sandi"
+              aria-pressed="false"
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-colors"
+            >
+              <i id="toggle-password-icon" data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <button
+          id="submit-btn"
+          type="submit"
+          class="mt-2 w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-semibold shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-all"
+        >
+          <i id="submit-spinner" data-lucide="loader-2" class="w-4 h-4 animate-spin hidden"></i>
+          <span id="submit-text">Masuk</span>
+        </button>
+      </form>
+
+      <!-- Backend Integration Notice -->
+      <div class="rounded-xl bg-slate-50 border border-slate-200/80 px-3.5 py-2.5 text-xs text-slate-500 leading-relaxed">
+        <strong class="text-slate-700">Status koneksi:</strong> Halaman ini siap dihubungkan ke endpoint backend autentikasi (<code>POST /api/auth/login</code>) dengan cookie sesi <code>HttpOnly</code>, <code>Secure</code>, dan <code>SameSite</code>.
+      </div>
+
+      <!-- Quick Navigation Links for Preview -->
+      <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs text-slate-500">
+        <a href="./dashboard.html" class="hover:text-indigo-600 font-medium focus:outline-none focus:underline">Panel Admin →</a>
+        <a href="./employee.html" class="hover:text-indigo-600 font-medium focus:outline-none focus:underline">Portal Karyawan →</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+
+    const form = document.getElementById('login-form');
+    const identifierInput = document.getElementById('identifier');
+    const passwordInput = document.getElementById('password');
+    const toggleBtn = document.getElementById('toggle-password');
+    const toggleIcon = document.getElementById('toggle-password-icon');
+    const submitBtn = document.getElementById('submit-btn');
+    const submitSpinner = document.getElementById('submit-spinner');
+    const submitText = document.getElementById('submit-text');
+    const alertBox = document.getElementById('login-alert');
+    const alertText = document.getElementById('login-alert-text');
+
+    function showAlert(message, tone = 'error') {
+      alertBox.hidden = false;
+      alertBox.className = 'px-4 py-3 rounded-xl text-sm border flex items-start gap-2.5 ' +
+        (tone === 'warning'
+          ? 'bg-amber-50 border-amber-200 text-amber-800'
+          : tone === 'info'
+          ? 'bg-indigo-50 border-indigo-200 text-indigo-800'
+          : 'bg-rose-50 border-rose-200 text-rose-700');
+      alertText.textContent = message;
+    }
+
+    function setLoading(loading) {
+      submitBtn.disabled = loading;
+      submitSpinner.classList.toggle('hidden', !loading);
+      submitText.textContent = loading ? 'Memverifikasi...' : 'Masuk';
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      const isHidden = passwordInput.type === 'password';
+      passwordInput.type = isHidden ? 'text' : 'password';
+      toggleBtn.setAttribute('aria-pressed', String(isHidden));
+      toggleBtn.setAttribute('aria-label', isHidden ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+      toggleIcon.setAttribute('data-lucide', isHidden ? 'eye-off' : 'eye');
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      alertBox.hidden = true;
+
+      const identifier = identifierInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!identifier || !password) {
+        showAlert('Mohon lengkapi identitas login (email, username, atau NIK) dan kata sandi Anda.');
+        if (!identifier) identifierInput.focus();
+        else passwordInput.focus();
+        return;
+      }
+
+      setLoading(true);
+      try {
+        // Endpoint backend untuk integrasi produksi (cookie HttpOnly + Secure + SameSite)
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ identifier, password }),
+        });
+
+        if (res.status === 401) {
+          showAlert('Email, username, NIK, atau kata sandi yang Anda masukkan salah.');
+          return;
+        }
+        if (res.status === 403) {
+          const body = await res.json().catch(() => ({}));
+          if (body.code === 'ACCOUNT_INACTIVE') {
+            showAlert('Akun Anda belum aktif atau dinonaktifkan. Silakan hubungi admin HR.', 'warning');
+          } else if (body.code === 'EMPLOYEE_NOT_LINKED') {
+            showAlert('Akun belum terhubung ke data karyawan. Silakan hubungi admin HR untuk penautan.', 'warning');
+          } else {
+            showAlert('Akun Anda belum memiliki akses ke portal ini. Silakan hubungi admin.', 'warning');
+          }
+          return;
+        }
+        if (!res.ok) {
+          showAlert('Terjadi kendala saat memverifikasi akun. Silakan coba beberapa saat lagi.');
+          return;
+        }
+
+        const data = await res.json();
+        if (data.role === 'admin') {
+          window.location.href = data.redirectTo || './dashboard.html';
+        } else if (data.role === 'employee') {
+          window.location.href = data.redirectTo || './employee.html';
+        } else {
+          showAlert('Peran akun belum ditentukan. Silakan hubungi admin.', 'warning');
+        }
+      } catch (_err) {
+        showAlert('Endpoint autentikasi backend (/api/auth/login) belum terhubung di lingkungan statis ini. Gunakan tautan pratinjau di bawah untuk membuka Panel Admin atau Portal Karyawan.', 'info');
+      } finally {
+        setLoading(false);
+      }
+    });
+  </script>
+</body>
+</html>
