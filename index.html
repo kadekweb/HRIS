@@ -576,7 +576,13 @@
       });
     });
     document.querySelectorAll('.acc-opt').forEach((opt) => {
-      opt.addEventListener('click', closeMenus);
+      opt.addEventListener('click', () => {
+        if (opt.textContent.trim().toLowerCase() === 'keluar') {
+          window.location.href = './login.html';
+          return;
+        }
+        closeMenus();
+      });
     });
 
     // Tooltip helper
