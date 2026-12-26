@@ -1,7 +1,5 @@
-// KerjaIndo HRIS — Konfigurasi Klien Supabase
-// Isi dengan Project URL & Anon Public Key dari:
-// Supabase Dashboard -> Project Settings -> API
+// KerjaIndo HRIS — Konfigurasi Klien Supabase (kerjaindo-hris)
 window.KERJAINDO_SUPABASE_CONFIG = {
-  url: '',
-  anonKey: '',
+  url: 'https://rotapkdhufltekgqslnk.supabase.co',
+  anonKey: 'sb_publishable_DZv04ziQpQxt5__aFYALFA_GF_9v-qx',
 };

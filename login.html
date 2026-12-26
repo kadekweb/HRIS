@@ -9,6 +9,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./styles/supabase-config.js"></script>
   <link rel="stylesheet" href="./styles/theme.css">
   <style>
     body {
@@ -106,8 +108,9 @@
       </form>
 
       <!-- Backend Integration Notice -->
-      <div class="rounded-xl bg-slate-50 border border-slate-200/80 px-3.5 py-2.5 text-xs text-slate-500 leading-relaxed">
-        <strong class="text-slate-700">Status koneksi:</strong> Halaman ini siap dihubungkan ke endpoint backend autentikasi (<code>POST /api/auth/login</code>) dengan cookie sesi <code>HttpOnly</code>, <code>Secure</code>, dan <code>SameSite</code>.
+      <div class="rounded-xl bg-emerald-50/80 border border-emerald-200/80 px-3.5 py-2.5 text-xs text-emerald-900 leading-relaxed flex items-start gap-2">
+        <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+        <span>Terhubung ke <strong>Supabase Auth &amp; PostgreSQL</strong> (<code>kerjaindo-hris</code>) dengan Row Level Security aktif.</span>
       </div>
 
       <!-- Quick Navigation Links for Preview -->
@@ -174,44 +177,49 @@
 
       setLoading(true);
       try {
-        // Endpoint backend untuk integrasi produksi (cookie HttpOnly + Secure + SameSite)
-        const res = await fetch('/api/auth/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          credentials: 'include',
-          body: JSON.stringify({ identifier, password }),
+        const cfg = window.KERJAINDO_SUPABASE_CONFIG;
+        if (!cfg || !cfg.url || !cfg.anonKey || typeof window.supabase === 'undefined') {
+          showAlert('Konfigurasi Supabase belum dimuat.', 'warning');
+          return;
+        }
+        const sb = window.supabase.createClient(cfg.url, cfg.anonKey);
+        const { data: authData, error: authError } = await sb.auth.signInWithPassword({
+          email: identifier,
+          password,
         });
 
-        if (res.status === 401) {
-          showAlert('Email, username, NIK, atau kata sandi yang Anda masukkan salah.');
-          return;
-        }
-        if (res.status === 403) {
-          const body = await res.json().catch(() => ({}));
-          if (body.code === 'ACCOUNT_INACTIVE') {
-            showAlert('Akun Anda belum aktif atau dinonaktifkan. Silakan hubungi admin HR.', 'warning');
-          } else if (body.code === 'EMPLOYEE_NOT_LINKED') {
-            showAlert('Akun belum terhubung ke data karyawan. Silakan hubungi admin HR untuk penautan.', 'warning');
-          } else {
-            showAlert('Akun Anda belum memiliki akses ke portal ini. Silakan hubungi admin.', 'warning');
-          }
-          return;
-        }
-        if (!res.ok) {
-          showAlert('Terjadi kendala saat memverifikasi akun. Silakan coba beberapa saat lagi.');
+        if (authError || !authData?.user) {
+          showAlert('Email atau kata sandi yang Anda masukkan salah.');
           return;
         }
 
-        const data = await res.json();
-        if (data.role === 'admin') {
-          window.location.href = data.redirectTo || './dashboard.html';
-        } else if (data.role === 'employee') {
-          window.location.href = data.redirectTo || './employee.html';
+        const { data: profile, error: profileError } = await sb
+          .from('profiles')
+          .select('role, is_active, full_name, company_id')
+          .eq('id', authData.user.id)
+          .maybeSingle();
+
+        if (profileError || !profile) {
+          showAlert('Akun Anda sudah terautentikasi tetapi belum terhubung ke profil KerjaIndo. Silakan hubungi admin HR.', 'warning');
+          await sb.auth.signOut();
+          return;
+        }
+
+        if (!profile.is_active) {
+          showAlert('Akun Anda belum aktif atau sedang dinonaktifkan. Silakan hubungi admin HR.', 'warning');
+          await sb.auth.signOut();
+          return;
+        }
+
+        if (profile.role === 'admin') {
+          window.location.href = './dashboard.html';
+        } else if (profile.role === 'employee') {
+          window.location.href = './employee.html';
         } else {
           showAlert('Peran akun belum ditentukan. Silakan hubungi admin.', 'warning');
         }
       } catch (_err) {
-        showAlert('Endpoint autentikasi backend (/api/auth/login) belum terhubung di lingkungan statis ini. Gunakan tautan pratinjau di bawah untuk membuka Panel Admin atau Portal Karyawan.', 'info');
+        showAlert('Terjadi kendala koneksi saat menghubungi server autentikasi. Silakan coba lagi.');
       } finally {
         setLoading(false);
       }
