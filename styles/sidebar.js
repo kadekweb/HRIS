@@ -337,7 +337,17 @@ document.addEventListener('DOMContentLoaded', () => {
             draw();
             showToast(`Data ${row[1]} dihapus.`);
           } else {
-            showToast(`Membuka ${actBtn.textContent.trim()} untuk ${row[1]} (${row[0]}).`);
+            const detailTitle = act === 'history' ? `Riwayat — ${row[1]}` : act === 'docs' ? `Dokumen — ${row[1]}` : `Detail — ${row[1]}`;
+            const detailBody = act === 'history'
+              ? `<p class="text-sm text-slate-600">Status keluar: <strong>${row[4]}</strong> pada <strong>${row[3]}</strong> (${row[2]}).</p>`
+              : act === 'docs'
+              ? `<div class="p-4 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-sm text-slate-500 text-center">Belum ada dokumen arsip terunggah untuk ${row[1]}.</div>`
+              : `<div class="grid grid-cols-2 gap-3 text-sm"><div><span class="text-xs text-slate-400 block">ID</span><strong>${row[0]}</strong></div><div><span class="text-xs text-slate-400 block">Nama</span><strong>${row[1]}</strong></div><div><span class="text-xs text-slate-400 block">Departemen</span><strong>${row[2]}</strong></div><div><span class="text-xs text-slate-400 block">Tanggal</span><strong>${row[3]}</strong></div></div>`;
+            const infoModal = document.createElement('div');
+            infoModal.className = 'fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4';
+            infoModal.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-md p-6 flex flex-col gap-4" role="dialog" aria-modal="true"><div class="flex items-center justify-between"><h3 class="font-headline text-lg font-bold text-slate-900">${detailTitle}</h3><button type="button" class="ki-info-close p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">✕</button></div>${detailBody}<div class="flex justify-end"><button type="button" class="ki-info-close px-4 py-2 rounded-lg bg-[#155EEF] text-white text-sm font-semibold">Tutup</button></div></div>`;
+            document.body.appendChild(infoModal);
+            infoModal.querySelectorAll('.ki-info-close').forEach((b) => b.addEventListener('click', () => infoModal.remove()));
           }
         });
       });
@@ -416,8 +426,8 @@ document.addEventListener('DOMContentLoaded', () => {
     links.forEach((a) => inner.appendChild(a));
     wrap.appendChild(inner);
 
-    const hasActive = links.some((a) => a.getAttribute('aria-current') === 'page' || a.getAttribute('href') === window.location.hash);
-    const startOpen = hasActive || (!window.location.hash && idx === 1);
+    const hasActive = links.some((a) => a.getAttribute('href') === window.location.hash);
+    const startOpen = hasActive;
     if (startOpen) wrap.classList.add('is-open');
 
     const toggleBtn = document.createElement('button');

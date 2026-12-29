@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Akun — HRIS KerjaIndo</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23155EEF'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Inter,sans-serif' font-weight='800' font-size='11' fill='white'%3EHRIS%3C/text%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="./tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./styles/supabase-config.js"></script>
+  <script src="./styles/auth-guard.js"></script>
+  <link rel="stylesheet" href="./styles/theme.css">
+</head>
+<body class="flex items-center justify-center min-h-screen p-4 sm:p-6 antialiased bg-[#F6F8FC]">
+  <main class="w-full max-w-[440px]">
+    <div class="bg-white rounded-2xl border border-[#E4E7EC] shadow-sm p-6 sm:p-8 flex flex-col gap-5">
+      <!-- Original HRIS Wordmark -->
+      <div class="flex flex-col items-center text-center gap-2.5">
+        <div class="inline-flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-[#155EEF] text-white font-extrabold text-xs tracking-tight flex items-center justify-center">HRIS</span>
+          <span class="font-bold text-lg text-[#101828] tracking-tight">KerjaIndo</span>
+        </div>
+        <div>
+          <h1 class="text-2xl font-bold text-[#101828]">Daftar Akun</h1>
+          <p class="text-sm text-[#667085] mt-1">Buat akun baru. Akses ruang kerja perusahaan mengikuti undangan atau otorisasi admin.</p>
+        </div>
+      </div>
+
+      <div id="reg-alert" hidden role="alert" class="px-4 py-3 rounded-xl text-sm border"></div>
+
+      <form id="reg-form" class="flex flex-col gap-4" novalidate>
+        <div class="flex flex-col gap-1.5">
+          <label for="reg-name" class="text-sm font-medium text-[#101828]">Nama Lengkap</label>
+          <input id="reg-name" type="text" required placeholder="Masukkan nama lengkap" class="w-full h-11 px-3.5 rounded-xl border border-[#E4E7EC] text-sm focus:border-[#155EEF] focus:ring-0">
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="reg-email" class="text-sm font-medium text-[#101828]">Email</label>
+          <input id="reg-email" type="email" autocomplete="email" required placeholder="nama@perusahaan.co.id" class="w-full h-11 px-3.5 rounded-xl border border-[#E4E7EC] text-sm focus:border-[#155EEF] focus:ring-0">
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="reg-password" class="text-sm font-medium text-[#101828]">Kata Sandi</label>
+          <div class="relative">
+            <input id="reg-password" type="password" minlength="8" autocomplete="new-password" required placeholder="Minimal 8 karakter" class="w-full h-11 pl-3.5 pr-11 rounded-xl border border-[#E4E7EC] text-sm focus:border-[#155EEF] focus:ring-0">
+            <button id="reg-toggle-pw" type="button" aria-label="Tampilkan kata sandi" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-400 hover:text-slate-700">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <button id="reg-submit" type="submit" class="w-full h-11 rounded-xl bg-[#155EEF] hover:bg-[#004EEB] text-white text-sm font-semibold transition-colors">
+          Daftar akun
+        </button>
+      </form>
+
+      <div class="relative flex items-center py-1">
+        <div class="flex-grow border-t border-[#E4E7EC]"></div>
+        <span class="mx-3 text-xs text-[#667085]">atau</span>
+        <div class="flex-grow border-t border-[#E4E7EC]"></div>
+      </div>
+
+      <button id="google-reg-btn" type="button" class="w-full h-11 inline-flex items-center justify-center gap-2.5 rounded-xl border border-[#E4E7EC] bg-white hover:bg-slate-50 text-sm font-semibold text-[#101828] transition-colors">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1C3.3 21.3 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.3 14.2c-.2-.7-.4-1.5-.4-2.2s.2-1.5.4-2.2V6.7H1.3C.5 8.3 0 10.1 0 12s.5 3.7 1.3 5.3l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C17.9 1.2 15.2 0 12 0 7.3 0 3.3 2.7 1.3 6.7l4 3.1c.9-2.9 3.6-5 6.7-5z"/></svg>
+        <span>Daftar dengan Google</span>
+      </button>
+
+      <p class="text-center text-sm text-[#667085]">
+        Sudah punya akun? <a href="./login.html" class="font-semibold text-[#155EEF] hover:underline">Masuk</a>
+      </p>
+    </div>
+  </main>
+
+  <script>
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+    window._kiPageGuardOptions = { isLoginPage: true };
+    if (window.kiAuth) window.kiAuth.guardPage(window._kiPageGuardOptions);
+
+    const alertBox = document.getElementById('reg-alert');
+    const showAlert = (msg, tone = 'error') => {
+      alertBox.hidden = false;
+      alertBox.className = 'px-4 py-3 rounded-xl text-sm border ' +
+        (tone === 'success' ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-rose-50 border-rose-200 text-rose-700');
+      alertBox.textContent = msg;
+    };
+
+    document.getElementById('reg-toggle-pw').addEventListener('click', () => {
+      const pw = document.getElementById('reg-password');
+      pw.type = pw.type === 'password' ? 'text' : 'password';
+    });
+
+    document.getElementById('reg-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      alertBox.hidden = true;
+      const fullName = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const password = document.getElementById('reg-password').value;
+      if (!fullName || !email || password.length < 8) {
+        showAlert('Lengkapi nama, email valid, dan kata sandi minimal 8 karakter.');
+        return;
+      }
+      const sb = window.kiAuth?.getClient();
+      if (!sb) { showAlert('Konfigurasi autentikasi belum siap.'); return; }
+      const { data, error } = await sb.auth.signUp({
+        email,
+        password,
+        options: { data: { full_name: fullName } },
+      });
+      if (error) {
+        showAlert(error.message.includes('already') ? 'Email sudah terdaftar. Silakan masuk.' : error.message);
+        return;
+      }
+      showAlert('Pendaftaran berhasil! Silakan cek email untuk verifikasi, lalu masuk.', 'success');
+    });
+
+    document.getElementById('google-reg-btn').addEventListener('click', async () => {
+      const sb = window.kiAuth?.getClient();
+      if (!sb) return;
+      const { error } = await sb.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: window.location.origin + '/login.html' },
+      });
+      if (error) showAlert('Autentikasi Google belum diaktifkan pada server Supabase: ' + error.message);
+    });
+  </script>
+</body>
+</html>
