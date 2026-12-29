@@ -10,6 +10,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./styles/supabase-config.js"></script>
+  <script src="./styles/auth-guard.js"></script>
   <link rel="stylesheet" href="./styles/theme.css">
   <style>
     :root {
@@ -577,8 +580,18 @@
     });
     document.querySelectorAll('.acc-opt').forEach((opt) => {
       opt.addEventListener('click', () => {
-        if (opt.textContent.trim().toLowerCase() === 'keluar') {
-          window.location.href = './login.html';
+        const label = opt.textContent.trim().toLowerCase();
+        if (label === 'keluar') {
+          if (window.kiAuth) window.kiAuth.logout();
+          else window.location.replace('./login.html');
+          return;
+        }
+        if (label === 'profil saya') {
+          window.location.href = './profile.html';
+          return;
+        }
+        if (label === 'pengaturan') {
+          window.location.href = './settings.html';
           return;
         }
         closeMenus();

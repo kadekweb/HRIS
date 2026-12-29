@@ -11,6 +11,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./styles/supabase-config.js"></script>
+  <script src="./styles/auth-guard.js"></script>
   <link rel="stylesheet" href="./styles/theme.css">
   <style>
     body {
@@ -117,6 +118,8 @@
 
   <script>
     if (typeof lucide !== 'undefined') lucide.createIcons();
+    window._kiPageGuardOptions = { isLoginPage: true };
+    if (window.kiAuth) window.kiAuth.guardPage(window._kiPageGuardOptions);
 
     const form = document.getElementById('login-form');
     const identifierInput = document.getElementById('identifier');

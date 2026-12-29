@@ -10,6 +10,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./styles/supabase-config.js"></script>
+  <script src="./styles/auth-guard.js"></script>
   <link rel="stylesheet" href="./styles/theme.css">
   <style>
     body {
@@ -50,10 +53,18 @@
       <span class="hidden sm:inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold">Portal Karyawan</span>
     </div>
     <div class="flex items-center gap-2 shrink-0">
-      <a id="emp-logout-btn" href="./login.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-colors">
+      <a href="./profile.html" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 hover:text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-colors">
+        <i data-lucide="user" class="w-3.5 h-3.5"></i>
+        <span>Profil Saya</span>
+      </a>
+      <a href="./settings.html" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 hover:text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-colors">
+        <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+        <span>Pengaturan</span>
+      </a>
+      <button id="emp-logout-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 text-xs font-medium text-slate-600 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-colors">
         <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
         <span>Keluar</span>
-      </a>
+      </button>
     </div>
   </header>
 
@@ -168,6 +179,8 @@
       <article class="emp-card p-4">
         <h2 class="font-headline text-lg font-bold text-slate-900 mb-3">Menu Lainnya</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+          <a href="./profile.html" class="p-3.5 rounded-2xl bg-indigo-50/70 hover:bg-indigo-100/70 flex items-center justify-between transition-colors"><span class="flex items-center gap-2.5 font-medium text-indigo-800"><i data-lucide="user" class="w-4 h-4 text-indigo-600"></i>Profil Saya</span><span class="text-[11px] px-2 py-0.5 rounded-full bg-white text-indigo-700">Aktif</span></a>
+          <a href="./settings.html" class="p-3.5 rounded-2xl bg-indigo-50/70 hover:bg-indigo-100/70 flex items-center justify-between transition-colors"><span class="flex items-center gap-2.5 font-medium text-indigo-800"><i data-lucide="settings" class="w-4 h-4 text-indigo-600"></i>Pengaturan</span><span class="text-[11px] px-2 py-0.5 rounded-full bg-white text-indigo-700">Aktif</span></a>
           <div class="p-3.5 rounded-2xl bg-slate-50 flex items-center justify-between"><span class="flex items-center gap-2.5 font-medium text-slate-700"><i data-lucide="calendar-days" class="w-4 h-4 text-indigo-600"></i>Jadwal</span><span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-200/70 text-slate-600">Menunggu API</span></div>
           <div class="p-3.5 rounded-2xl bg-slate-50 flex items-center justify-between"><span class="flex items-center gap-2.5 font-medium text-slate-700"><i data-lucide="map-pin" class="w-4 h-4 text-indigo-600"></i>Kunjungan</span><span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-200/70 text-slate-600">Menunggu API</span></div>
           <div class="p-3.5 rounded-2xl bg-slate-50 flex items-center justify-between"><span class="flex items-center gap-2.5 font-medium text-slate-700"><i data-lucide="file-text" class="w-4 h-4 text-indigo-600"></i>Dokumen</span><span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-200/70 text-slate-600">Menunggu API</span></div>
@@ -239,6 +252,38 @@
     document.querySelectorAll('[data-goto]').forEach((el) => {
       el.addEventListener('click', () => switchTab(el.dataset.goto));
     });
+
+    // Logout & Supabase session guard + data loading
+    document.getElementById('emp-logout-btn')?.addEventListener('click', () => {
+      if (window.kiAuth) window.kiAuth.logout();
+      else window.location.replace('./login.html');
+    });
+
+    window._kiPageGuardOptions = { requireRole: 'employee' };
+    if (window.kiAuth) {
+      window.kiAuth.getCurrentProfile().then(({ user, profile, employee, company }) => {
+        if (!user || !profile || !profile.is_active) {
+          window.location.replace('./login.html');
+          return;
+        }
+        if (profile.role !== 'employee') {
+          window.location.replace('./dashboard.html');
+          return;
+        }
+        const nameEl = document.getElementById('emp-name');
+        if (nameEl) nameEl.textContent = employee?.full_name || profile.full_name || user.email;
+        const scheduleEl = document.querySelector('#view-home strong.text-sm.font-semibold');
+        if (scheduleEl && employee?.work_schedule) scheduleEl.textContent = employee.work_schedule;
+        const locEls = document.querySelectorAll('#view-home strong.text-sm.font-semibold');
+        if (locEls[1] && employee?.location_name) locEls[1].textContent = employee.location_name;
+        const banner = document.querySelector('main > div.rounded-2xl');
+        if (banner && company) {
+          banner.className = 'rounded-2xl bg-emerald-50/80 border border-emerald-200/80 px-4 py-3 text-xs text-emerald-900 flex items-start gap-2.5';
+          banner.innerHTML = `<i data-lucide="shield-check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i><span>Terhubung ke <strong>${company.name}</strong>${employee ? ` · ${employee.employee_code} (${employee.department || 'Umum'})` : ' · Akun belum terhubung ke record karyawan. Hubungi admin HR.'}</span>`;
+          if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+      });
+    }
   </script>
 </body>
 </html>
