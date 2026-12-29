@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dasbor Perusahaan — KerjaIndo HRIS</title>
+  <title>Dasbor — HRIS</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23102A56'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Inter,sans-serif' font-weight='800' font-size='16' fill='white'%3EH%3C/text%3E%3C/svg%3E">
+  <style id="ki-preauth-hide">body{visibility:hidden;}</style>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config" src="./tailwind.config.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -136,8 +138,9 @@
     <aside id="sidebar" class="shrink-0 min-h-screen flex flex-col justify-between sticky top-0 h-screen">
       <div class="flex flex-col min-h-0 flex-1">
         <div class="sidebar-header h-[64px] px-4 border-b border-slate-100 flex items-center justify-between gap-2 shrink-0">
-          <a href="./dashboard.html" class="sidebar-brand-link flex items-center gap-2 min-w-0">
-            <img src="./uploads/image-bf527b.png" alt="Logo KerjaIndo" class="h-6 w-auto object-contain">
+          <a href="./dashboard.html" class="sidebar-brand-link flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-lg bg-[#102A56] text-white font-extrabold text-sm flex items-center justify-center shrink-0">H</span>
+            <span class="font-extrabold text-lg text-[#102A56] tracking-tight">HRIS</span>
           </a>
           <button id="sidebar-toggle" type="button" aria-label="Perkecil atau perluas sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-slate-500 hover:bg-slate-100 hover:text-indigo-700 transition-colors">
             <i data-lucide="panel-left-close" class="w-4 h-4"></i>
@@ -537,6 +540,14 @@
   <script src="./styles/sidebar.js"></script>
   <script>
     if (typeof lucide !== 'undefined') lucide.createIcons();
+    window._kiPageGuardOptions = { requireRole: 'admin' };
+    if (window.kiAuth) {
+      window.kiAuth.guardPage(window._kiPageGuardOptions).then((res) => {
+        if (res) document.body.style.visibility = 'visible';
+      });
+    } else {
+      document.body.style.visibility = 'visible';
+    }
 
     const sidebar = document.getElementById('sidebar');
     const sidebarToggle = document.getElementById('sidebar-toggle');
