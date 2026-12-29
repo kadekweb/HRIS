@@ -1,87 +1,70 @@
-/* KerjaIndo HRIS — Design Tokens & Global UI Component Styles (Tahap 1)
- * Sumber: DESIGN.md & tailwind.config.js (Stitch: KerjaIndo HRIS Portal Redesign)
+/* KerjaIndo HRIS — Modern Enterprise HRIS Design System
+ * Tokens: Primary #155EEF, Deep Navy #102A56, Bg #F6F8FC, Surface #FFFFFF
  */
-
 :root {
-  /* Brand */
-  --ki-brand-navy: #1E3A5F;
-  --ki-brand-cyan: #0284C7;
-
-  /* Surfaces (Light) */
-  --ki-bg: #F8FAFC;
+  --ki-primary: #155EEF;
+  --ki-primary-hover: #004EEB;
+  --ki-primary-soft: #EFF4FF;
+  --ki-deep-navy: #102A56;
+  --ki-bg: #F6F8FC;
   --ki-surface: #FFFFFF;
-  --ki-surface-subtle: #F8FAFC;
-  --ki-surface-muted: #F1F5F9;
-  --ki-surface-high: #E2E8F0;
-  --ki-border: #E2E8F0;
-  --ki-border-strong: #CBD5E1;
+  --ki-surface-subtle: #F9FAFB;
+  --ki-surface-muted: #F2F4F7;
+  --ki-text: #101828;
+  --ki-text-secondary: #667085;
+  --ki-border: #E4E7EC;
+  --ki-border-strong: #D0D5DD;
 
-  /* Typography */
-  --ki-text: #0F172A;
-  --ki-text-muted: #627188;
-  --ki-text-secondary: #475569;
-  --ki-font-display: 'Plus Jakarta Sans', sans-serif;
-  --ki-font-body: 'Inter', sans-serif;
-  --ki-font-mono: 'JetBrains Mono', monospace;
+  --ki-success: #079455;
+  --ki-success-bg: #ECFDF3;
+  --ki-success-text: #067647;
+  --ki-warning: #DC6803;
+  --ki-warning-bg: #FFFAEB;
+  --ki-warning-text: #B54708;
+  --ki-danger: #D92D20;
+  --ki-danger-bg: #FEF3F2;
+  --ki-danger-text: #B42318;
+  --ki-info: #155EEF;
+  --ki-info-bg: #EFF4FF;
+  --ki-info-text: #175CD3;
+  --ki-neutral-bg: #F2F4F7;
+  --ki-neutral-text: #344054;
 
-  /* Semantic Status */
-  --ki-success: #059669;
-  --ki-success-bg: #ECFDF5;
-  --ki-success-text: #065F46;
-  --ki-warning: #D97706;
-  --ki-warning-bg: #FFFBEB;
-  --ki-warning-text: #92400E;
-  --ki-info: #2563EB;
-  --ki-info-bg: #EFF6FF;
-  --ki-info-text: #1E40AF;
-  --ki-error: #DC2626;
-  --ki-error-bg: #FEF2F2;
-  --ki-error-text: #991B1B;
-  --ki-neutral-bg: #F1F5F9;
-  --ki-neutral-text: #334155;
-
-  /* Spacing & Layout */
   --ki-sidebar-width: 256px;
-  --ki-sidebar-collapsed-width: 68px;
-  --ki-topbar-height: 60px;
-  --ki-gutter-xs: 4px;
-  --ki-gutter-sm: 8px;
-  --ki-gutter-md: 16px;
-  --ki-gutter-lg: 24px;
-  --ki-gutter-xl: 32px;
-
-  /* Radius */
-  --ki-radius-sm: 6px;
-  --ki-radius: 8px;
-  --ki-radius-md: 12px;
-  --ki-radius-lg: 16px;
-  --ki-radius-xl: 20px;
-  --ki-radius-full: 9999px;
-
-  /* Elevation */
-  --ki-shadow-xs: 0 1px 2px 0 rgba(15, 23, 42, 0.04);
-  --ki-shadow-sm: 0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.04);
-  --ki-shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
-  --ki-shadow-modal: 0 20px 40px -12px rgba(15, 23, 42, 0.18);
-
-  /* Motion */
-  --ki-ease-state: 120ms ease-out;
-  --ki-ease-enter: 200ms cubic-bezier(0.2, 0, 0, 1);
-  --ki-ease-exit: 150ms cubic-bezier(0.3, 0, 1, 1);
+  --ki-sidebar-collapsed-width: 72px;
+  --ki-header-height: 64px;
+  --ki-radius-card: 14px;
+  --ki-radius-btn: 10px;
+  --ki-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --ki-shadow-md: 0 4px 12px -2px rgba(16, 24, 40, 0.08), 0 2px 4px -2px rgba(16, 24, 40, 0.03);
+  --ki-shadow-modal: 0 20px 40px -12px rgba(16, 24, 40, 0.18);
+  --ki-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-[hidden] {
-  display: none !important;
+[hidden] { display: none !important; }
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
 
 body {
-  font-family: var(--ki-font-body);
-  background-color: var(--ki-bg);
-  color: var(--ki-text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--ki-bg) !important;
+  color: var(--ki-text) !important;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Collapsible Sidebar (Sticky / Fixed Viewport Height) */
+/* Minimalist Smooth Scrollbar */
+* { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+*:hover { scrollbar-color: rgba(102, 112, 133, 0.35) transparent; }
+*::-webkit-scrollbar { width: 6px; height: 6px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background-color: transparent; border-radius: 9999px; transition: background-color 220ms ease; }
+*:hover::-webkit-scrollbar-thumb { background-color: rgba(102, 112, 133, 0.35); }
+*::-webkit-scrollbar-thumb:hover { background-color: rgba(102, 112, 133, 0.6); }
+
+/* Sticky Collapsible Sidebar */
 #sidebar {
   width: var(--ki-sidebar-width);
   position: sticky;
@@ -89,675 +72,160 @@ body {
   height: 100vh;
   max-height: 100vh;
   overflow-y: auto;
-  transition: width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  background-color: var(--ki-surface) !important;
+  border-right: 1px solid var(--ki-border) !important;
+  transition: width 240ms var(--ki-ease), transform 260ms var(--ki-ease);
 }
 
-#sidebar.is-collapsed {
-  width: var(--ki-sidebar-collapsed-width);
-}
-
+#sidebar.is-collapsed { width: var(--ki-sidebar-collapsed-width); }
 #sidebar.is-collapsed .sidebar-label,
 #sidebar.is-collapsed .sidebar-section-label,
-#sidebar.is-collapsed .sidebar-badge {
-  display: none;
-}
+#sidebar.is-collapsed .sidebar-badge,
+#sidebar.is-collapsed .sidebar-brand-link { display: none; }
+#sidebar.is-collapsed .sidebar-link { justify-content: center; padding-left: 0; padding-right: 0; }
+#sidebar.is-collapsed .sidebar-header { justify-content: center; padding-left: 0; padding-right: 0; }
+#sidebar.is-collapsed .ki-sidebar-submenu-wrap { grid-template-rows: 1fr; opacity: 1; }
+#sidebar.is-collapsed .ki-sidebar-submenu-inner { padding-left: 0; }
 
-#sidebar.is-collapsed .ki-sidebar-submenu-wrap {
-  grid-template-rows: 1fr;
-  opacity: 1;
-}
-
-#sidebar.is-collapsed .ki-sidebar-submenu-inner {
-  padding-left: 0;
-}
-
-#sidebar.is-collapsed .sidebar-link {
-  justify-content: center;
-  padding-left: 0;
-  padding-right: 0;
-}
-
-#sidebar.is-collapsed .sidebar-brand-link {
-  display: none;
-}
-
-#sidebar.is-collapsed .sidebar-header {
-  justify-content: center;
-  padding-left: 0;
-  padding-right: 0;
-}
-
-/* Reusable Component Helpers */
-.ki-card {
-  background-color: var(--ki-surface);
-  border: 1px solid var(--ki-border);
-  border-radius: var(--ki-radius-md);
-  box-shadow: var(--ki-shadow-xs);
-}
-
-.ki-kpi-card {
-  background-color: var(--ki-surface);
-  border: 1px solid var(--ki-border);
-  border-radius: var(--ki-radius-md);
-  padding: 20px;
-  box-shadow: var(--ki-shadow-xs);
-  transition: border-color var(--ki-ease-state), box-shadow var(--ki-ease-state);
-}
-
-.ki-kpi-card:hover {
-  border-color: var(--ki-border-strong);
-  box-shadow: var(--ki-shadow-sm);
-}
-
-/* Badge Status */
-.ki-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 2px 10px;
-  border-radius: var(--ki-radius-full);
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.ki-badge-success { background-color: var(--ki-success-bg); color: var(--ki-success-text); }
-.ki-badge-warning { background-color: var(--ki-warning-bg); color: var(--ki-warning-text); }
-.ki-badge-info    { background-color: var(--ki-info-bg);    color: var(--ki-info-text); }
-.ki-badge-error   { background-color: var(--ki-error-bg);   color: var(--ki-error-text); }
-.ki-badge-neutral { background-color: var(--ki-neutral-bg); color: var(--ki-neutral-text); }
-
-/* Underline Tabs */
-.ki-tabs {
-  display: flex;
-  gap: 24px;
-  border-bottom: 1px solid var(--ki-border);
-  overflow-x: auto;
-}
-
-.ki-tab {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 2px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--ki-text-muted);
-  border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
-  white-space: nowrap;
-  transition: color var(--ki-ease-state), border-color var(--ki-ease-state);
-}
-
-.ki-tab:hover {
-  color: var(--ki-text);
-}
-
-.ki-tab[aria-selected="true"] {
-  color: var(--ki-brand-navy);
-  font-weight: 600;
-  border-bottom-color: var(--ki-brand-navy);
-}
-
-/* DataTable */
-.ki-table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
-}
-
-.ki-table thead th {
-  padding: 12px 16px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ki-text-muted);
-  background-color: var(--ki-surface-subtle);
-  border-bottom: 1px solid var(--ki-border);
-  white-space: nowrap;
-}
-
-.ki-table tbody td {
-  padding: 14px 16px;
-  font-size: 13px;
-  color: var(--ki-text);
-  border-bottom: 1px solid var(--ki-border);
-  vertical-align: middle;
-}
-
-.ki-table tbody tr:last-child td {
-  border-bottom: none;
-}
-
-.ki-table tbody tr:hover {
-  background-color: var(--ki-surface-subtle);
-}
-
-/* Modal / Drawer */
-.ki-backdrop {
-  background-color: rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(2px);
-}
-
-.ki-modal {
-  background-color: var(--ki-surface);
-  border: 1px solid var(--ki-border);
-  border-radius: var(--ki-radius-md);
-  box-shadow: var(--ki-shadow-modal);
-}
-
-/* =========================================================
- * Smooth & Elegant Motion Layer
- * ========================================================= */
-@keyframes kiFadeSlideIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes kiModalEnter {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-main {
-  animation: kiFadeSlideIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.ki-view-enter {
-  animation: kiFadeSlideIn 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* Smooth Sidebar Accordion Dropdown */
+/* Smooth Sidebar Accordion */
 .ki-sidebar-submenu-wrap {
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
-  transition: grid-template-rows 320ms cubic-bezier(0.22, 1, 0.36, 1),
-              opacity 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: grid-template-rows 240ms var(--ki-ease), opacity 200ms ease;
+}
+.ki-sidebar-submenu-wrap.is-open { grid-template-rows: 1fr; opacity: 1; }
+.ki-sidebar-submenu-inner { overflow: hidden; display: flex; flex-direction: column; gap: 2px; padding-left: 4px; }
+.ki-chevron { transition: transform 220ms var(--ki-ease); }
+
+#sidebar nav a[aria-current="page"] {
+  background-color: var(--ki-primary-soft) !important;
+  color: var(--ki-primary) !important;
+  font-weight: 600 !important;
+  border-radius: var(--ki-radius-btn) !important;
+}
+#sidebar nav a { border-radius: var(--ki-radius-btn) !important; }
+#sidebar nav a:hover,
+#sidebar nav button.sidebar-section-label:hover {
+  background-color: var(--ki-surface-muted) !important;
+  color: var(--ki-primary) !important;
 }
 
-.ki-sidebar-submenu-wrap.is-open {
-  grid-template-rows: 1fr;
-  opacity: 1;
+/* Header */
+header {
+  background: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--ki-border) !important;
 }
 
-.ki-sidebar-submenu-inner {
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding-left: 4px;
-}
-
-.ki-chevron {
-  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Smooth Interactive Hover States */
-#sidebar nav a,
-#sidebar nav button {
-  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-              color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-              transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-#sidebar nav a:active,
-#sidebar nav button:active {
-  transform: scale(0.985);
-}
-
-button,
-a {
-  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-              color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
-              opacity 180ms ease;
-}
-
-article,
-.ki-card,
-.ki-kpi-card {
-  transition: border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
-              transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-main section[aria-label="Metrik Utama Hari Ini"] article:hover,
-.ki-kpi-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.12);
-  border-color: var(--ki-border-strong);
-}
-
-tbody tr {
-  transition: background-color 160ms ease;
-}
-
-.ki-modal {
-  animation: kiModalEnter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  main,
-  .ki-view-enter,
-  .ki-modal,
-  .ki-sidebar-submenu-wrap,
-  .ki-chevron,
-  article,
-  button,
-  a {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-
-/* =========================================================
- * Minimalist Elegant Scrollbar & Global Smoothness
- * ========================================================= */
-html {
-  scroll-behavior: smooth;
-  scrollbar-gutter: stable;
-}
-
-* {
-  scrollbar-width: thin;
-  scrollbar-color: transparent transparent;
-}
-
-*:hover {
-  scrollbar-color: rgba(148, 163, 184, 0.45) transparent;
-}
-
-*::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-*::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-*::-webkit-scrollbar-thumb {
-  background-color: transparent;
-  border-radius: 9999px;
-  transition: background-color 260ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-*:hover::-webkit-scrollbar-thumb {
-  background-color: rgba(148, 163, 184, 0.42);
-}
-
-*::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(100, 116, 139, 0.65);
-}
-
-#sidebar {
-  scrollbar-gutter: stable;
-  scrollbar-width: thin;
-  scrollbar-color: transparent transparent;
-}
-
-#sidebar:hover {
-  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
-}
-
-#sidebar::-webkit-scrollbar {
-  width: 4px;
-}
-
-/* Global smooth form & interactive transitions */
-input,
-select,
-textarea {
-  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
-              background-color 180ms ease;
-}
-
-input:focus,
-select:focus,
-textarea:focus {
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
-}
-
-.ki-backdrop {
-  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.ki-badge {
-  transition: transform 160ms ease, opacity 160ms ease;
-}
-
-section {
-  transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* =========================================================
- * Responsive Layout (Mobile & Tablet) + Smooth Dropdowns
- * ========================================================= */
-@keyframes kiDropdownIn {
-  from {
-    opacity: 0;
-    transform: translateY(-6px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.ki-dropdown-panel {
-  position: absolute;
-  top: calc(100% + 6px);
-  z-index: 60;
-  min-width: 220px;
+/* Cards & KPI */
+.ki-card, .bento-card {
   background-color: var(--ki-surface);
   border: 1px solid var(--ki-border);
-  border-radius: var(--ki-radius-md);
-  box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.16), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
-  padding: 6px;
-  opacity: 0;
-  transform: translateY(-6px) scale(0.97);
-  pointer-events: none;
-  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
-              transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: var(--ki-radius-card);
+  box-shadow: var(--ki-shadow-sm);
+  transition: border-color 180ms ease, box-shadow 200ms var(--ki-ease), transform 200ms var(--ki-ease);
+}
+.ki-kpi-card {
+  background-color: var(--ki-surface);
+  border: 1px solid var(--ki-border);
+  border-radius: var(--ki-radius-card);
+  padding: 20px;
+  box-shadow: var(--ki-shadow-sm);
+  transition: border-color 180ms ease, box-shadow 200ms var(--ki-ease), transform 200ms var(--ki-ease);
+}
+.ki-kpi-card:hover, .ki-kpi-clickable:hover {
+  border-color: #B2DDFF;
+  box-shadow: var(--ki-shadow-md);
+  transform: translateY(-2px);
 }
 
-.ki-dropdown-panel.is-open {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  pointer-events: auto;
+/* Badges */
+.ki-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 2px 10px; border-radius: 9999px;
+  font-size: 12px; line-height: 18px; font-weight: 600; white-space: nowrap;
+}
+.ki-badge-success { background-color: var(--ki-success-bg); color: var(--ki-success-text); }
+.ki-badge-warning { background-color: var(--ki-warning-bg); color: var(--ki-warning-text); }
+.ki-badge-error   { background-color: var(--ki-danger-bg);  color: var(--ki-danger-text); }
+.ki-badge-info    { background-color: var(--ki-info-bg);    color: var(--ki-info-text); }
+.ki-badge-neutral { background-color: var(--ki-neutral-bg); color: var(--ki-neutral-text); }
+
+/* DataTable */
+.ki-table { width: 100%; border-collapse: collapse; text-align: left; }
+.ki-table thead th {
+  padding: 12px 16px; font-size: 12px; font-weight: 600;
+  color: var(--ki-text-secondary); background-color: var(--ki-surface-subtle);
+  border-bottom: 1px solid var(--ki-border); white-space: nowrap;
+}
+.ki-table tbody td {
+  padding: 14px 16px; font-size: 13px; color: var(--ki-text);
+  border-bottom: 1px solid var(--ki-border); vertical-align: middle;
+}
+.ki-table tbody tr:hover { background-color: var(--ki-surface-subtle); }
+
+/* Dropdown, Modal & Side Drawer */
+.ki-native-dropdown {
+  transform-origin: top left;
+  transition: opacity 200ms var(--ki-ease), transform 200ms var(--ki-ease);
+}
+.ki-native-dropdown[hidden] {
+  display: block !important; opacity: 0 !important;
+  transform: translateY(-6px) scale(0.97) !important;
+  pointer-events: none !important; visibility: hidden !important;
+}
+.ki-native-dropdown:not([hidden]) {
+  opacity: 1 !important; transform: translateY(0) scale(1) !important;
+  pointer-events: auto !important; visibility: visible !important;
 }
 
-.ki-dropdown-item {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 8px 10px;
-  border-radius: 6px;
-  font-size: 13px;
-  color: var(--ki-text);
-  text-align: left;
-  transition: background-color 160ms ease, color 160ms ease;
+.ki-drawer-backdrop {
+  position: fixed; inset: 0; z-index: 70;
+  background: rgba(16, 24, 40, 0.42); backdrop-filter: blur(2px);
+  opacity: 0; pointer-events: none; transition: opacity 240ms var(--ki-ease);
 }
-
-.ki-dropdown-item:hover {
-  background-color: var(--ki-surface-muted);
+.ki-drawer-backdrop.is-open { opacity: 1; pointer-events: auto; }
+.ki-drawer-panel {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 75;
+  width: min(520px, 100vw); background: var(--ki-surface);
+  border-left: 1px solid var(--ki-border); box-shadow: var(--ki-shadow-modal);
+  transform: translateX(100%); transition: transform 260ms var(--ki-ease);
+  display: flex; flex-direction: column;
 }
+.ki-drawer-panel.is-open { transform: translateX(0); }
 
+/* Mobile Sidebar Drawer */
 .ki-mobile-backdrop {
-  position: fixed;
-  inset: 0;
-  background-color: rgba(15, 23, 42, 0.4);
-  backdrop-filter: blur(2px);
-  z-index: 40;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  position: fixed; inset: 0; z-index: 45;
+  background: rgba(16, 24, 40, 0.42); backdrop-filter: blur(2px);
+  opacity: 0; pointer-events: none; transition: opacity 240ms var(--ki-ease);
 }
-
-.ki-mobile-backdrop.is-open {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.ki-mobile-menu-btn {
-  display: none;
-}
+.ki-mobile-backdrop.is-open { opacity: 1; pointer-events: auto; }
+.ki-mobile-menu-btn { display: none; }
 
 @media (max-width: 1023px) {
   #sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 50;
-    height: 100vh;
-    transform: translateX(-100%);
-    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-    box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.25);
+    position: fixed; top: 0; left: 0; z-index: 50; height: 100vh;
+    transform: translateX(-100%); box-shadow: var(--ki-shadow-modal);
   }
+  #sidebar.is-mobile-open { transform: translateX(0); }
+  .ki-mobile-menu-btn { display: inline-flex; }
+}
 
-  #sidebar.is-mobile-open {
-    transform: translateX(0);
-  }
+/* Animations & Reduced Motion */
+@keyframes kiFadeSlideIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes kiSpin { to { transform: rotate(360deg); } }
+.ki-view-enter { animation: kiFadeSlideIn 240ms var(--ki-ease) both; }
+.ki-is-spinning svg, .ki-is-spinning i { animation: kiSpin 700ms linear infinite; }
 
-  .ki-mobile-menu-btn {
-    display: inline-flex;
-  }
-
-  header {
-    padding-left: 12px !important;
-    padding-right: 12px !important;
-  }
-
-  main {
-    padding: 16px !important;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
-
-@media (max-width: 639px) {
-  .ki-card,
-  .ki-kpi-card {
-    padding: 14px;
-  }
-
-  .ki-table thead th,
-  .ki-table tbody td {
-    padding: 10px 12px;
-  }
-}
-
-/* =========================================================
- * Blue & White Friendly Primary Theme + Smooth Native Dropdowns
- * ========================================================= */
-:root {
-  --ki-brand-navy: #1D4ED8;
-  --ki-brand-cyan: #2563EB;
-  --ki-bg: #F5F9FF;
-  --ki-surface: #FFFFFF;
-  --ki-surface-subtle: #F8FBFF;
-  --ki-surface-muted: #EFF6FF;
-  --ki-border: #E2ECF8;
-  --ki-border-strong: #BFDBFE;
-}
-
-body {
-  background-color: var(--ki-bg) !important;
-}
-
-#sidebar,
-header {
-  background-color: #FFFFFF !important;
-  border-color: var(--ki-border) !important;
-}
-
-#sidebar nav a[aria-current="page"] {
-  background-color: #EFF6FF !important;
-  color: #1D4ED8 !important;
-  font-weight: 600;
-}
-
-#sidebar nav a:hover,
-#sidebar nav button.sidebar-section-label:hover {
-  background-color: #F0F6FF !important;
-  color: #1D4ED8 !important;
-}
-
-.bg-brand-navy,
-.bg-light-primary {
-  background-color: #1D4ED8 !important;
-}
-
-.text-brand-navy,
-.text-light-primary {
-  color: #1D4ED8 !important;
-}
-
-.ki-tab[aria-selected="true"] {
-  color: #1D4ED8;
-  border-bottom-color: #1D4ED8;
-}
-
-/* Smooth animation for the single built-in workspace & profile dropdown */
-.ki-native-dropdown {
-  animation: kiDropdownIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  transform-origin: top left;
-  border-color: #DBEAFE !important;
-  box-shadow: 0 14px 32px -10px rgba(29, 78, 216, 0.16), 0 4px 12px -4px rgba(15, 23, 42, 0.06) !important;
-}
-
-/* =========================================================
- * Executive Corporate Redesign (Professional Style Refresh)
- * + Smooth In/Out Dropdown & Modal Animations
- * ========================================================= */
-:root {
-  --ki-brand-navy: #0F2942;
-  --ki-brand-cyan: #1D4ED8;
-  --ki-bg: #F3F6FA;
-  --ki-surface: #FFFFFF;
-  --ki-surface-subtle: #F7F9FC;
-  --ki-surface-muted: #ECF2F9;
-  --ki-border: #E2E8F0;
-  --ki-border-strong: #CBD5E1;
-}
-
-body {
-  background: radial-gradient(circle at top right, #E8F0FC 0%, #F3F6FA 42%, #F3F6FA 100%) !important;
-  color: #0F172A;
-}
-
-/* Polished Sidebar & Topbar */
-#sidebar {
-  background: linear-gradient(180deg, #FFFFFF 0%, #FAFCFF 100%) !important;
-  box-shadow: 1px 0 0 rgba(15, 41, 66, 0.05);
-}
-
-header {
-  background: rgba(255, 255, 255, 0.92) !important;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 1px 3px rgba(15, 41, 66, 0.04);
-}
-
-/* Refined Cards & KPI Tiles */
-main article,
-.ki-card,
-.ki-kpi-card {
-  border-radius: 14px !important;
-  border-color: rgba(203, 213, 225, 0.7) !important;
-  box-shadow: 0 1px 3px rgba(15, 41, 66, 0.04), 0 4px 12px -4px rgba(15, 41, 66, 0.04) !important;
-}
-
-main section[aria-label="Metrik Utama Hari Ini"] article {
-  position: relative;
-  overflow: hidden;
-}
-
-main section[aria-label="Metrik Utama Hari Ini"] article::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #1D4ED8, #38BDF8);
-  opacity: 0;
-  transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-main section[aria-label="Metrik Utama Hari Ini"] article:hover::before {
-  opacity: 1;
-}
-
-/* True Smooth In/Out Animation for Workspace & Profile Dropdowns */
-.ki-native-dropdown {
-  transform-origin: top left;
-  animation: none !important;
-  transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
-              transform 240ms cubic-bezier(0.22, 1, 0.36, 1) !important;
-  will-change: opacity, transform;
-}
-
-.ki-native-dropdown[hidden] {
-  display: block !important;
-  opacity: 0 !important;
-  transform: translateY(-6px) scale(0.96) !important;
-  pointer-events: none !important;
-  visibility: hidden !important;
-}
-
-.ki-native-dropdown:not([hidden]) {
-  opacity: 1 !important;
-  transform: translateY(0) scale(1) !important;
-  pointer-events: auto !important;
-  visibility: visible !important;
-}
-
-/* Crisp Professional Table Header & Rows */
-.ki-table thead th {
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  font-size: 11px;
-  font-weight: 600;
-  color: #475569;
-  background-color: #F8FAFC;
-}
-
-/* Refined Buttons */
-button.bg-light-primary,
-button.bg-brand-navy {
-  background: linear-gradient(135deg, #1D4ED8 0%, #1E40AF 100%) !important;
-  box-shadow: 0 2px 8px -2px rgba(29, 78, 216, 0.4);
-}
-
-button.bg-light-primary:hover,
-button.bg-brand-navy:hover {
-  box-shadow: 0 6px 16px -4px rgba(29, 78, 216, 0.45);
-  transform: translateY(-1px);
-}
-
-/* =========================================================
- * Friendly Modern Dashboard Polish (QA & UX Pass)
- * ========================================================= */
-main article,
-.ki-card,
-.ki-kpi-card {
-  border-radius: 16px !important;
-}
-
-.ki-kpi-card:hover,
-main section[aria-label="Metrik Utama Hari Ini"] article:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px -10px rgba(29, 78, 216, 0.14), 0 2px 6px -2px rgba(15, 23, 42, 0.04) !important;
-}
-
-@keyframes kiSpin {
-  to { transform: rotate(360deg); }
-}
-
-.ki-is-spinning svg,
-.ki-is-spinning i {
-  animation: kiSpin 700ms linear infinite;
-}
-
-/* Friendly softer status tones */
-.ki-badge-success { background-color: #ECFDF5; color: #047857; }
-.ki-badge-warning { background-color: #FFFBEB; color: #B45309; }
-.ki-badge-error   { background-color: #FEF2F2; color: #B91C1C; }
-.ki-badge-info    { background-color: #EFF6FF; color: #1D4ED8; }

@@ -272,17 +272,18 @@
         <!-- Greeting + Controls -->
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600 mb-1">Kamis, 24 Desember 2026</p>
+            <p id="dashboard-date-label" class="text-xs font-semibold uppercase tracking-wider text-[#155EEF] mb-1">Memuat tanggal...</p>
             <h1 class="font-headline text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Ringkasan Kehadiran Hari Ini</h1>
-            <p id="last-updated-text" class="text-sm text-slate-500 mt-1">Diperbarui otomatis setiap 1 menit · Terakhir pukul 17.01 WITA</p>
+            <p id="last-updated-text" class="text-sm text-slate-500 mt-1">Diperbarui otomatis setiap 1 menit</p>
           </div>
           <div class="flex flex-wrap items-center gap-2.5">
-            <select id="range-select" aria-label="Pilih rentang waktu" class="px-4 py-2 pr-9 rounded-full bg-white border border-slate-200 text-sm font-medium text-slate-700 shadow-sm focus:border-indigo-500 focus:ring-0">
+            <select id="range-select" aria-label="Pilih rentang waktu" class="px-4 py-2 pr-9 rounded-lg bg-white border border-slate-200 text-sm font-medium text-slate-700 shadow-xs focus:border-[#155EEF] focus:ring-0">
               <option value="7">7 hari terakhir</option>
               <option value="14">14 hari terakhir</option>
-              <option value="30">1 bulan terakhir</option>
+              <option value="30">30 hari terakhir</option>
+              <option value="month">Bulan ini</option>
             </select>
-            <button id="refresh-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-all">
+            <button id="refresh-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#155EEF] hover:bg-[#004EEB] text-white text-sm font-semibold shadow-xs transition-all">
               <i id="refresh-icon" data-lucide="refresh-cw" class="w-4 h-4"></i>
               <span>Perbarui</span>
             </button>
@@ -720,6 +721,92 @@
     document.getElementById('manage-requests-btn')?.addEventListener('click', () => {
       const link = document.querySelector('a[href="#/attendance?tab=requests"]');
       if (link) link.click();
+    });
+
+    // Dynamic actual date & time in Asia/Makassar (WITA)
+    const updateDateTimeLabels = () => {
+      const now = new Date();
+      const dateStr = new Intl.DateTimeFormat('id-ID', {
+        timeZone: 'Asia/Makassar',
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+      }).format(now);
+      const timeStr = new Intl.DateTimeFormat('id-ID', {
+        timeZone: 'Asia/Makassar',
+        hour: '2-digit', minute: '2-digit', hour12: false,
+      }).format(now);
+      const dateEl = document.getElementById('dashboard-date-label');
+      if (dateEl) dateEl.textContent = dateStr;
+      if (updatedText) updatedText.textContent = `Diperbarui otomatis setiap 1 menit · Terakhir pukul ${timeStr} WITA (${dateStr})`;
+    };
+    updateDateTimeLabels();
+    refreshBtn?.addEventListener('click', () => setTimeout(updateDateTimeLabels, 430));
+
+    // Side Drawer for clickable KPI Cards
+    const drawerBackdrop = document.createElement('div');
+    drawerBackdrop.className = 'ki-drawer-backdrop';
+    const drawerPanel = document.createElement('aside');
+    drawerPanel.className = 'ki-drawer-panel';
+    drawerPanel.setAttribute('role', 'dialog');
+    drawerPanel.setAttribute('aria-modal', 'true');
+    drawerPanel.innerHTML = `
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between gap-3">
+        <div>
+          <h3 id="ki-drawer-title" class="font-headline text-lg font-bold text-slate-900">Detail Karyawan</h3>
+          <p id="ki-drawer-sub" class="text-xs text-slate-500 mt-0.5">Daftar karyawan sesuai kategori</p>
+        </div>
+        <button id="ki-drawer-close" type="button" aria-label="Tutup panel" class="w-9 h-9 rounded-lg hover:bg-slate-100 text-slate-500 flex items-center justify-center">✕</button>
+      </div>
+      <div class="p-4 border-b border-slate-100">
+        <input id="ki-drawer-search" type="text" placeholder="Cari nama atau ID pekerja..." class="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-200 focus:border-[#155EEF] focus:ring-0">
+      </div>
+      <div id="ki-drawer-list" class="flex-1 overflow-y-auto p-4 flex flex-col gap-2.5"></div>
+    `;
+    document.body.appendChild(drawerBackdrop);
+    document.body.appendChild(drawerPanel);
+
+    const sampleEmployees = [
+      { id: 'KI-00124', name: 'Budi Santoso', dept: 'Operasional', shift: '08:30–17:30', inTime: '08:25', status: 'Bekerja' },
+      { id: 'KI-00125', name: 'Siti Rahmawati', dept: 'SDM', shift: '08:30–17:30', inTime: '08:28', status: 'Istirahat' },
+      { id: 'KI-00126', name: 'Agus Pratama', dept: 'TI', shift: '09:00–18:00', inTime: '09:04', status: 'Terlambat' },
+      { id: 'KI-00127', name: 'Dewi Lestari', dept: 'Keuangan', shift: '08:30–17:30', inTime: '08:20', status: 'Pulang' },
+      { id: 'KI-00128', name: 'Raka Pratama', dept: 'Operasional', shift: '08:30–17:30', inTime: '08:30', status: 'Tidak lengkap' },
+    ];
+
+    const openDrawer = (title) => {
+      document.getElementById('ki-drawer-title').textContent = title;
+      const list = document.getElementById('ki-drawer-list');
+      const renderList = (q = '') => {
+        const filtered = sampleEmployees.filter((e) => (e.name + e.id + e.dept).toLowerCase().includes(q));
+        list.innerHTML = filtered.map((e) => `
+          <div class="p-3.5 rounded-xl border border-slate-200 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-full bg-[#EFF4FF] text-[#155EEF] text-xs font-bold flex items-center justify-center shrink-0">${e.name.slice(0,2).toUpperCase()}</div>
+              <div class="min-w-0">
+                <div class="text-sm font-semibold text-slate-900 truncate">${e.name}</div>
+                <div class="text-xs text-slate-500">${e.id} · ${e.dept} · Masuk ${e.inTime}</div>
+              </div>
+            </div>
+            <a href="./worker-detail.html" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#EFF4FF] hover:text-[#155EEF] text-xs font-semibold shrink-0">Detail</a>
+          </div>`).join('');
+      };
+      renderList();
+      document.getElementById('ki-drawer-search').oninput = (ev) => renderList(ev.target.value.trim().toLowerCase());
+      drawerBackdrop.classList.add('is-open');
+      drawerPanel.classList.add('is-open');
+    };
+    const closeDrawer = () => {
+      drawerBackdrop.classList.remove('is-open');
+      drawerPanel.classList.remove('is-open');
+    };
+    document.getElementById('ki-drawer-close')?.addEventListener('click', closeDrawer);
+    drawerBackdrop.addEventListener('click', closeDrawer);
+
+    document.querySelectorAll('section[aria-label="Metrik Utama Hari Ini"] article').forEach((card) => {
+      card.classList.add('cursor-pointer', 'ki-kpi-clickable');
+      card.addEventListener('click', () => {
+        const heading = card.querySelector('h2, span.text-xs')?.textContent?.trim() || 'Detail Metrik';
+        openDrawer(heading);
+      });
     });
   </script>
 </body>
